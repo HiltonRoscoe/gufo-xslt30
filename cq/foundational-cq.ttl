@@ -1,16 +1,19 @@
 @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
 @prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 
-# The gate executes this file. The scaffold asks only that the spine imports
-# gUFO, markup, XDM, and XPath 3.1. A negative entailment does not pass.
 <https://hiltonroscoe.com/ns/gufo/xslt30#foundational-cq> a owl:Ontology ;
     dc:title "gUFO XSLT 3.0 competency questions"@en ;
-    rdfs:comment "The spine imports gUFO, markup, XDM, and XPath 3.1. No domain class is declared."@en .
+    rdfs:comment "The spine imports gUFO, markup, XDM, and XPath 3.1. A transformation is an event. A stylesheet is not that event. A template is not an XML element. A pattern is not an expression."@en .
 
-<https://hiltonroscoe.com/ns/gufo/xslt30#cq-imports-gufo> a cq:Question ;
+xslt30:cq-imports-gufo a cq:Question ;
     cq:id "imports-gufo" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
@@ -20,7 +23,7 @@
         ASK { <https://hiltonroscoe.com/ns/gufo/xslt30#> owl:imports <http://purl.org/nemo/gufo#> }
         """ .
 
-<https://hiltonroscoe.com/ns/gufo/xslt30#cq-imports-markup> a cq:Question ;
+xslt30:cq-imports-markup a cq:Question ;
     cq:id "imports-markup" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
@@ -30,7 +33,7 @@
         ASK { <https://hiltonroscoe.com/ns/gufo/xslt30#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
         """ .
 
-<https://hiltonroscoe.com/ns/gufo/xslt30#cq-imports-xdm> a cq:Question ;
+xslt30:cq-imports-xdm a cq:Question ;
     cq:id "imports-xdm" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
@@ -40,7 +43,7 @@
         ASK { <https://hiltonroscoe.com/ns/gufo/xslt30#> owl:imports <https://hiltonroscoe.com/ns/gufo/xdm#> }
         """ .
 
-<https://hiltonroscoe.com/ns/gufo/xslt30#cq-imports-xpath31> a cq:Question ;
+xslt30:cq-imports-xpath31 a cq:Question ;
     cq:id "imports-xpath31" ;
     cq:polarity "positive" ;
     cq:form "entailment" ;
@@ -48,4 +51,227 @@
     cq:sparql """
         PREFIX owl: <http://www.w3.org/2002/07/owl#>
         ASK { <https://hiltonroscoe.com/ns/gufo/xslt30#> owl:imports <https://hiltonroscoe.com/ns/gufo/xpath31#> }
+        """ .
+
+xslt30:cq-transformation-event a cq:Question ;
+    cq:id "transformation-is-event" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xslt30:sampleTransformation a gufo:Event , xslt30:Transformation .
+              xslt30:sampleStylesheet a xslt30:Stylesheet }
+        """ .
+
+xslt30:cq-two-documents a cq:Question ;
+    cq:id "transformation-has-several-documents" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#>
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        ASK { xslt30:sampleTransformation xslt30:hasInputDocument xslt30:sampleSource .
+              xslt30:sampleTransformation xslt30:hasInputDocument xslt30:sampleExtra .
+              xslt30:sampleSource a xdm:DocumentNode , xdm:Node .
+              xslt30:sampleExtra a xdm:DocumentNode , xdm:Node .
+              FILTER (xslt30:sampleSource != xslt30:sampleExtra) }
+        """ .
+
+xslt30:cq-result-sequence a cq:Question ;
+    cq:id "principal-result-is-sequence" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#>
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        ASK { xslt30:sampleTransformation xslt30:hasPrincipalResult xslt30:sampleResult .
+              xslt30:sampleResult a xdm:Sequence .
+              xslt30:sampleSecondary a xdm:DocumentNode , xdm:Node .
+              xslt30:sampleTransformation xslt30:hasSecondaryResult xslt30:sampleSecondary }
+        """ .
+
+xslt30:cq-select-expression a cq:Question ;
+    cq:id "select-is-xpath-expression" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#>
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        ASK { xslt30:sampleApply xslt30:hasSelect xslt30:sampleSelect .
+              xslt30:sampleSelect a xpath31:Expression }
+        """ .
+
+xslt30:cq-context-item a cq:Question ;
+    cq:id "context-item-is-xdm-node" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#>
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        ASK { xslt30:sampleDynamic xpath31:hasFocus xslt30:sampleFocus .
+              xslt30:sampleFocus xpath31:contextItem xslt30:sampleElement .
+              xslt30:sampleElement a xdm:Node , xdm:ElementNode }
+        """ .
+
+xslt30:cq-static-narrows a cq:Question ;
+    cq:id "static-context-narrows-xpath" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#>
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        ASK { xslt30:XsltStaticContext rdfs:subClassOf xpath31:StaticContext .
+              xslt30:sampleStatic a xpath31:StaticContext }
+        """ .
+
+xslt30:cq-module-node a cq:Question ;
+    cq:id "module-is-element-node" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#>
+        PREFIX xdm: <https://hiltonroscoe.com/ns/gufo/xdm#>
+        ASK { xslt30:sampleModule a xslt30:StylesheetModule , xdm:ElementNode , xdm:Node }
+        """ .
+
+xslt30:cq-template-aligns a cq:Question ;
+    cq:id "template-aligns-with-element" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#>
+        PREFIX xml1: <https://hiltonroscoe.com/ns/gufo/xml#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xslt30:Template markup:alignsWith xml1:Element }
+        """ .
+
+xslt30:cq-pattern-aligns a cq:Question ;
+    cq:id "pattern-aligns-with-expression" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#>
+        PREFIX xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { xslt30:Pattern markup:alignsWith xpath31:Expression }
+        """ .
+
+xslt30:cq-mode-inheres a cq:Question ;
+    cq:id "compatibility-inheres-in-processor" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { xslt30:sampleBehavior a gufo:IntrinsicMode ;
+                gufo:inheresIn xslt30:sampleProcessor .
+              xslt30:sampleProcessor a gufo:FunctionalComplex }
+        """ .
+
+xslt30:cq-stylesheet-not-event a cq:Question ;
+    cq:id "stylesheet-not-transformation" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xslt30:Stylesheet ;
+    cq:right xslt30:Transformation .
+
+xslt30:cq-pattern-not-expression a cq:Question ;
+    cq:id "pattern-not-expression" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xslt30:Pattern ;
+    cq:right xpath31:Expression .
+
+xslt30:cq-function-not-item a cq:Question ;
+    cq:id "function-declaration-not-function-item" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xslt30:StylesheetFunction ;
+    cq:right xdm:FunctionItem .
+
+xslt30:cq-errors-disjoint a cq:Question ;
+    cq:id "static-error-not-dynamic-error" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xslt30:StaticError ;
+    cq:right xslt30:DynamicError .
+
+xslt30:cq-contexts-disjoint a cq:Question ;
+    cq:id "dynamic-context-not-static-context" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xslt30:XsltDynamicContext ;
+    cq:right xslt30:XsltStaticContext .
+
+xslt30:cq-mode-not-language a cq:Question ;
+    cq:id "compatibility-not-language" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left xslt30:BackwardsCompatibility ;
+    cq:right xslt30:Xslt30Language .
+
+xslt30:cq-template-not-element a cq:Question ;
+    cq:id "template-not-xml-element" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+        @prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt30#probe-element> a owl:Ontology .
+        xslt30:Template rdfs:subClassOf gufo:AbstractIndividual .
+        xslt30:Template rdfs:subClassOf xml1:Element .
+        xml1:Element rdfs:subClassOf gufo:FunctionalComplex .
+        gufo:FunctionalComplex owl:disjointWith gufo:AbstractIndividual .
+        xslt30:probeTemplate a xslt30:Template .
+        """ .
+
+xslt30:cq-stylesheet-not-event-probe a cq:Question ;
+    cq:id "stylesheet-individual-not-event" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt30#probe-event> a owl:Ontology .
+        xslt30:sampleStylesheet a xslt30:Transformation .
+        """ .
+
+xslt30:cq-pattern-probe a cq:Question ;
+    cq:id "pattern-individual-not-expression" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+        @prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt30#probe-pattern> a owl:Ontology .
+        xslt30:samplePattern a xpath31:Expression .
+        """ .
+
+xslt30:cq-function-probe a cq:Question ;
+    cq:id "function-individual-not-function-item" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+        @prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/xslt30#probe-function> a owl:Ontology .
+        xslt30:sampleFunction a xdm:FunctionItem .
         """ .

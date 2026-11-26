@@ -1,0 +1,33 @@
+@prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+@prefix xml1: <https://hiltonroscoe.com/ns/gufo/xml#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Alignment only. This module does not import XML, Namespaces, or XPath 1.0.
+# markup:alignsWith is the markup property. It is not redeclared.
+# A template, an instruction, a literal result element, and a stylesheet
+# module align with xml1:Element. None is a subclass. The stylesheet
+# edition is implementation-defined, so a Fifth Edition element axiom
+# is not true of every stylesheet element.
+# A pattern aligns with an XPath 3.1 expression and is not a subclass:
+# an expression's value is one sequence, and a pattern's result is a match.
+# An XSLT static error aligns with an XPath static error and is not a
+# subclass: the XPath error is the failure of one expression.
+
+<https://hiltonroscoe.com/ns/gufo/xslt30#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XSLT 3.0 alignment"@en ;
+    rdfs:comment "Same-idea links. No import of XML or XPath 1.0, and no subclass."@en .
+
+xslt30:Template markup:alignsWith xml1:Element .
+xslt30:Instruction markup:alignsWith xml1:Element .
+xslt30:LiteralResultElement markup:alignsWith xml1:Element .
+xslt30:StylesheetModule markup:alignsWith xml1:Element .
+xslt30:StylesheetFunction markup:alignsWith xml1:Element .
+xslt30:Pattern markup:alignsWith xpath31:Expression .
+xslt30:StaticError markup:alignsWith xpath31:StaticError .
+xslt30:DynamicError markup:alignsWith xpath31:DynamicError .
+xslt30:BackwardsCompatibility markup:alignsWith xpath31:CompatibilityMode .

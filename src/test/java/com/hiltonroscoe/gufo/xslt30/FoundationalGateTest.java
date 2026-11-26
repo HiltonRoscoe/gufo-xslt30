@@ -47,6 +47,8 @@ class FoundationalGateTest {
     private static final String XSDDT_VALUES = XSDDT + "values";
     private static final Path ROOT = Path.of(System.getProperty("project.root", ".")).toAbsolutePath();
     private static final Pattern LEAF = Pattern.compile("isLeaf(?:\\s*>)?\\s+true");
+    private static final Pattern LOCAL_REDECLARATION = Pattern.compile(
+            "xslt30:(?:Sequence|Node|Item|Expression|DocumentNode|FunctionItem|MapItem|ArrayItem|StaticContext|DynamicContext|Focus)\\b");
     private static final ProvisionExtractor.Conformance CONFORMANCE =
             "iso".equals("w3c")
                     ? ProvisionExtractor.Conformance.ISO
@@ -57,7 +59,15 @@ class FoundationalGateTest {
         var spine = List.of(
                 ROOT.resolve("ontology/foundational.ttl"),
                 ROOT.resolve("ontology/foundational-abox.ttl"));
-        assertEquals(0, PublicationTransform.countSpecQuotes(NS + "specQuote", spine));
+        var files = List.of(
+                ROOT.resolve("ontology/foundational.ttl"),
+                ROOT.resolve("ontology/foundational-abox.ttl"),
+                ROOT.resolve("ontology/stylesheet.ttl"),
+                ROOT.resolve("ontology/stylesheet-abox.ttl"),
+                ROOT.resolve("ontology/alignment.ttl"));
+        var recorded = new java.util.ArrayList<>(files);
+        recorded.add(ROOT.resolve("ontology/citations.ttl"));
+        assertEquals(0, PublicationTransform.countSpecQuotes(NS + "specQuote", recorded));
         assertEquals(0, domainClassCount(spine));
 
         Path markup = sibling("gufo-markup", "ontology/foundational.ttl");
@@ -80,18 +90,31 @@ class FoundationalGateTest {
                 new SupportOntology(XSDDT, datatypeSpine),
                 new SupportOntology(XSDDT_VALUES, datatypeValues));
 
-        for (Path file : spine) {
+        for (Path file : recorded) {
             String text = Files.readString(file, StandardCharsets.UTF_8);
             for (String iri : List.of(
                     "https://hiltonroscoe.com/ns/gufo/xml#",
+                    "https://hiltonroscoe.com/ns/gufo/xml11#",
                     "https://hiltonroscoe.com/ns/gufo/xmlns#",
-                    "https://hiltonroscoe.com/ns/gufo/xpath10#")) {
+                    "https://hiltonroscoe.com/ns/gufo/xpath10#",
+                    INFOSET,
+                    INFOSET_ITEMS,
+                    XSDDT,
+                    XSDDT_VALUES)) {
                 assertFalse(importsExact(text, iri), file + " imports " + iri);
+            }
+            for (String banned : List.of(
+                    "rdfs:subClassOf xml1:Element",
+                    "rdfs:subClassOf <https://hiltonroscoe.com/ns/gufo/xml#Element>",
+                    "rdfs:subClassOf xpath:Expression",
+                    "rdfs:subClassOf <https://hiltonroscoe.com/ns/gufo/xpath10#Expression>")) {
+                assertFalse(text.contains(banned), file + " contains " + banned);
             }
             assertFalse(text.contains("w3id.org"), file + " uses a w3id.org IRI");
             assertFalse(text.contains("owl:sameAs"), file + " uses owl:sameAs");
+            assertFalse(LOCAL_REDECLARATION.matcher(text).find(), file + " redeclares an owned class");
         }
-        var editionViolations = ReferenceAudit.check(NS, spine, support);
+        var editionViolations = ReferenceAudit.check(NS, recorded, support);
         assertTrue(editionViolations.isEmpty(), editionViolations.toString());
 
         String spineText = Files.readString(ROOT.resolve("ontology/foundational.ttl"), StandardCharsets.UTF_8);
@@ -118,7 +141,31 @@ class FoundationalGateTest {
         var catalog = ROOT.resolve("cq/foundational-cq.ttl");
         var cqs = CqCatalog.read(catalog);
         var ids = cqs.stream().map(CqSpec::id).toList();
-        for (String id : List.of("imports-gufo", "imports-markup", "imports-xdm", "imports-xpath31")) {
+        for (String id : List.of(
+                "imports-gufo",
+                "imports-markup",
+                "imports-xdm",
+                "imports-xpath31",
+                "transformation-is-event",
+                "transformation-has-several-documents",
+                "principal-result-is-sequence",
+                "select-is-xpath-expression",
+                "context-item-is-xdm-node",
+                "static-context-narrows-xpath",
+                "module-is-element-node",
+                "template-aligns-with-element",
+                "pattern-aligns-with-expression",
+                "compatibility-inheres-in-processor",
+                "stylesheet-not-transformation",
+                "pattern-not-expression",
+                "function-declaration-not-function-item",
+                "static-error-not-dynamic-error",
+                "dynamic-context-not-static-context",
+                "compatibility-not-language",
+                "template-not-xml-element",
+                "stylesheet-individual-not-event",
+                "pattern-individual-not-expression",
+                "function-individual-not-function-item")) {
             assertTrue(ids.contains(id), ids.toString());
         }
         var openWorld = cqs.stream().filter(CqSpec::openWorldNegative).map(CqSpec::id).toList();
@@ -129,7 +176,7 @@ class FoundationalGateTest {
                 ROOT.resolve("ontology/coverage.ttl"),
                 null, null, null,
                 ROOT.resolve("ontology/provisions.tsv"));
-        var gate = new Gate(NS, spine, support, List.of(Bundled.gufoShapes()), cqs, coverage);
+        var gate = new Gate(NS, files, support, List.of(Bundled.gufoShapes()), cqs, coverage);
         var result = gate.run();
         assertTrue(result.passed(), result.report());
     }

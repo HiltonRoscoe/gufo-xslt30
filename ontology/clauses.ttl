@@ -6,4 +6,1513 @@
 
 <https://hiltonroscoe.com/ns/gufo/xslt30#clauses> a owl:Ontology ;
     dc:title "gUFO XSLT 3.0 clause manifest"@en ;
-    rdfs:comment "No leaf yet. The scaffold declares no domain class."@en .
+    rdfs:comment "Leaf-clause enumeration for the recommendation of 8 June 2017. Numbers and headings only. Not part of the reasoned ontology. Non-normative change appendices are omitted."@en .
+
+xslt30:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ;
+    cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "1 Introduction"@en .
+
+xslt30:Clause-1_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-1 ;
+    cov:clauseNumber "1.1" ;
+    cov:clauseTitle "What is XSLT?"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.1 What is XSLT?"@en .
+
+xslt30:Clause-1_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-1 ;
+    cov:clauseNumber "1.2" ;
+    cov:clauseTitle "What's New in XSLT 3.0?"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "1.2 What's New in XSLT 3.0?"@en .
+
+xslt30:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ;
+    cov:clauseTitle "Concepts"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "2 Concepts"@en .
+
+xslt30:Clause-2_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-2 ;
+    cov:clauseNumber "2.1" ;
+    cov:clauseTitle "Terminology"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.1 Terminology"@en .
+
+xslt30:Clause-2_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-2 ;
+    cov:clauseNumber "2.2" ;
+    cov:clauseTitle "Notation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.2 Notation"@en .
+
+xslt30:Clause-2_3 a cov:Clause ;
+    cov:parentClause xslt30:Clause-2 ;
+    cov:clauseNumber "2.3" ;
+    cov:clauseTitle "Initiating a Transformation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.3 Initiating a Transformation"@en .
+
+xslt30:Clause-2_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-2 ;
+    cov:clauseNumber "2.4" ;
+    cov:clauseTitle "Instructions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.4 Instructions"@en .
+
+xslt30:Clause-2_5 a cov:Clause ;
+    cov:parentClause xslt30:Clause-2 ;
+    cov:clauseNumber "2.5" ;
+    cov:clauseTitle "Rule-Based Processing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.5 Rule-Based Processing"@en .
+
+xslt30:Clause-2_6 a cov:Clause ;
+    cov:parentClause xslt30:Clause-2 ;
+    cov:clauseNumber "2.6" ;
+    cov:clauseTitle "The Evaluation Context"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.6 The Evaluation Context"@en .
+
+xslt30:Clause-2_7 a cov:Clause ;
+    cov:parentClause xslt30:Clause-2 ;
+    cov:clauseNumber "2.7" ;
+    cov:clauseTitle "Parsing and Serialization"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.7 Parsing and Serialization"@en .
+
+xslt30:Clause-2_8 a cov:Clause ;
+    cov:parentClause xslt30:Clause-2 ;
+    cov:clauseNumber "2.8" ;
+    cov:clauseTitle "Packages and Modules"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.8 Packages and Modules"@en .
+
+xslt30:Clause-2_9 a cov:Clause ;
+    cov:parentClause xslt30:Clause-2 ;
+    cov:clauseNumber "2.9" ;
+    cov:clauseTitle "Extensibility"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.9 Extensibility"@en .
+
+xslt30:Clause-2_10 a cov:Clause ;
+    cov:parentClause xslt30:Clause-2 ;
+    cov:clauseNumber "2.10" ;
+    cov:clauseTitle "Stylesheets and XML Schemas"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.10 Stylesheets and XML Schemas"@en .
+
+xslt30:Clause-2_11 a cov:Clause ;
+    cov:parentClause xslt30:Clause-2 ;
+    cov:clauseNumber "2.11" ;
+    cov:clauseTitle "Streaming"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.11 Streaming"@en .
+
+xslt30:Clause-2_12 a cov:Clause ;
+    cov:parentClause xslt30:Clause-2 ;
+    cov:clauseNumber "2.12" ;
+    cov:clauseTitle "Streamed Validation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.12 Streamed Validation"@en .
+
+xslt30:Clause-2_13 a cov:Clause ;
+    cov:parentClause xslt30:Clause-2 ;
+    cov:clauseNumber "2.13" ;
+    cov:clauseTitle "Streaming of non-XML data"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.13 Streaming of non-XML data"@en .
+
+xslt30:Clause-2_14 a cov:Clause ;
+    cov:parentClause xslt30:Clause-2 ;
+    cov:clauseNumber "2.14" ;
+    cov:clauseTitle "Error Handling"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "2.14 Error Handling"@en .
+
+xslt30:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ;
+    cov:clauseTitle "Stylesheet Structure"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "3 Stylesheet Structure"@en .
+
+xslt30:Clause-3_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-3 ;
+    cov:clauseNumber "3.1" ;
+    cov:clauseTitle "XSLT Namespace"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.1 XSLT Namespace"@en .
+
+xslt30:Clause-3_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-3 ;
+    cov:clauseNumber "3.2" ;
+    cov:clauseTitle "Extension Attributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.2 Extension Attributes"@en .
+
+xslt30:Clause-3_3 a cov:Clause ;
+    cov:parentClause xslt30:Clause-3 ;
+    cov:clauseNumber "3.3" ;
+    cov:clauseTitle "XSLT Media Type"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.3 XSLT Media Type"@en .
+
+xslt30:Clause-3_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-3 ;
+    cov:clauseNumber "3.4" ;
+    cov:clauseTitle "Standard Attributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.4 Standard Attributes"@en .
+
+xslt30:Clause-3_5 a cov:Clause ;
+    cov:parentClause xslt30:Clause-3 ;
+    cov:clauseNumber "3.5" ;
+    cov:clauseTitle "Packages"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.5 Packages"@en .
+
+xslt30:Clause-3_6 a cov:Clause ;
+    cov:parentClause xslt30:Clause-3 ;
+    cov:clauseNumber "3.6" ;
+    cov:clauseTitle "Stylesheet Modules"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.6 Stylesheet Modules"@en .
+
+xslt30:Clause-3_7 a cov:Clause ;
+    cov:parentClause xslt30:Clause-3 ;
+    cov:clauseNumber "3.7" ;
+    cov:clauseTitle "Stylesheet Element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.7 Stylesheet Element"@en .
+
+xslt30:Clause-3_8 a cov:Clause ;
+    cov:parentClause xslt30:Clause-3 ;
+    cov:clauseNumber "3.8" ;
+    cov:clauseTitle "Simplified Stylesheet Modules"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.8 Simplified Stylesheet Modules"@en .
+
+xslt30:Clause-3_9 a cov:Clause ;
+    cov:parentClause xslt30:Clause-3 ;
+    cov:clauseNumber "3.9" ;
+    cov:clauseTitle "Backwards Compatible Processing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.9 Backwards Compatible Processing"@en .
+
+xslt30:Clause-3_10 a cov:Clause ;
+    cov:parentClause xslt30:Clause-3 ;
+    cov:clauseNumber "3.10" ;
+    cov:clauseTitle "Forwards Compatible Processing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.10 Forwards Compatible Processing"@en .
+
+xslt30:Clause-3_11 a cov:Clause ;
+    cov:parentClause xslt30:Clause-3 ;
+    cov:clauseNumber "3.11" ;
+    cov:clauseTitle "Combining Stylesheet Modules"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.11 Combining Stylesheet Modules"@en .
+
+xslt30:Clause-3_12 a cov:Clause ;
+    cov:parentClause xslt30:Clause-3 ;
+    cov:clauseNumber "3.12" ;
+    cov:clauseTitle "Embedded Stylesheet Modules"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.12 Embedded Stylesheet Modules"@en .
+
+xslt30:Clause-3_13 a cov:Clause ;
+    cov:parentClause xslt30:Clause-3 ;
+    cov:clauseNumber "3.13" ;
+    cov:clauseTitle "Stylesheet Preprocessing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.13 Stylesheet Preprocessing"@en .
+
+xslt30:Clause-3_14 a cov:Clause ;
+    cov:parentClause xslt30:Clause-3 ;
+    cov:clauseNumber "3.14" ;
+    cov:clauseTitle "Built-in Types"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.14 Built-in Types"@en .
+
+xslt30:Clause-3_15 a cov:Clause ;
+    cov:parentClause xslt30:Clause-3 ;
+    cov:clauseNumber "3.15" ;
+    cov:clauseTitle "Importing Schema Components"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "3.15 Importing Schema Components"@en .
+
+xslt30:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ;
+    cov:clauseTitle "Data Model"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "4 Data Model"@en .
+
+xslt30:Clause-4_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-4 ;
+    cov:clauseNumber "4.1" ;
+    cov:clauseTitle "XML Versions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.1 XML Versions"@en .
+
+xslt30:Clause-4_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-4 ;
+    cov:clauseNumber "4.2" ;
+    cov:clauseTitle "XDM versions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.2 XDM versions"@en .
+
+xslt30:Clause-4_3 a cov:Clause ;
+    cov:parentClause xslt30:Clause-4 ;
+    cov:clauseNumber "4.3" ;
+    cov:clauseTitle "Stripping Whitespace from the Stylesheet"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.3 Stripping Whitespace from the Stylesheet"@en .
+
+xslt30:Clause-4_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-4 ;
+    cov:clauseNumber "4.4" ;
+    cov:clauseTitle "Preprocessing Source Documents"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.4 Preprocessing Source Documents"@en .
+
+xslt30:Clause-4_5 a cov:Clause ;
+    cov:parentClause xslt30:Clause-4 ;
+    cov:clauseNumber "4.5" ;
+    cov:clauseTitle "Attribute Types and DTD Validation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.5 Attribute Types and DTD Validation"@en .
+
+xslt30:Clause-4_6 a cov:Clause ;
+    cov:parentClause xslt30:Clause-4 ;
+    cov:clauseNumber "4.6" ;
+    cov:clauseTitle "Data Model for Streaming"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.6 Data Model for Streaming"@en .
+
+xslt30:Clause-4_7 a cov:Clause ;
+    cov:parentClause xslt30:Clause-4 ;
+    cov:clauseNumber "4.7" ;
+    cov:clauseTitle "Limits"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.7 Limits"@en .
+
+xslt30:Clause-4_8 a cov:Clause ;
+    cov:parentClause xslt30:Clause-4 ;
+    cov:clauseNumber "4.8" ;
+    cov:clauseTitle "Disable Output Escaping"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "4.8 Disable Output Escaping"@en .
+
+xslt30:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ;
+    cov:clauseTitle "Features of the XSLT Language"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "5 Features of the XSLT Language"@en .
+
+xslt30:Clause-5_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-5 ;
+    cov:clauseNumber "5.1" ;
+    cov:clauseTitle "Names"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.1 Names"@en .
+
+xslt30:Clause-5_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-5 ;
+    cov:clauseNumber "5.2" ;
+    cov:clauseTitle "Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.2 Expressions"@en .
+
+xslt30:Clause-5_3 a cov:Clause ;
+    cov:parentClause xslt30:Clause-5 ;
+    cov:clauseNumber "5.3" ;
+    cov:clauseTitle "The Static and Dynamic Context"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "5.3 The Static and Dynamic Context"@en .
+
+xslt30:Clause-5_3_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-5_3 ;
+    cov:clauseNumber "5.3.1" ;
+    cov:clauseTitle "Initializing the Static Context"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3.1 Initializing the Static Context"@en .
+
+xslt30:Clause-5_3_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-5_3 ;
+    cov:clauseNumber "5.3.2" ;
+    cov:clauseTitle "Additional Static Context Components used by XSLT"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3.2 Additional Static Context Components used by XSLT"@en .
+
+xslt30:Clause-5_3_3 a cov:Clause ;
+    cov:parentClause xslt30:Clause-5_3 ;
+    cov:clauseNumber "5.3.3" ;
+    cov:clauseTitle "Initializing the Dynamic Context"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3.3 Initializing the Dynamic Context"@en .
+
+xslt30:Clause-5_3_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-5_3 ;
+    cov:clauseNumber "5.3.4" ;
+    cov:clauseTitle "Additional Dynamic Context Components used by XSLT"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.3.4 Additional Dynamic Context Components used by XSLT"@en .
+
+xslt30:Clause-5_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-5 ;
+    cov:clauseNumber "5.4" ;
+    cov:clauseTitle "Defining a Decimal Format"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.4 Defining a Decimal Format"@en .
+
+xslt30:Clause-5_5 a cov:Clause ;
+    cov:parentClause xslt30:Clause-5 ;
+    cov:clauseNumber "5.5" ;
+    cov:clauseTitle "Patterns"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.5 Patterns"@en .
+
+xslt30:Clause-5_5_3 a cov:Clause ;
+    cov:parentClause xslt30:Clause-5_5 ;
+    cov:clauseNumber "5.5.3" ;
+    cov:clauseTitle "The Meaning of a Pattern"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.5.3 The Meaning of a Pattern"@en .
+
+xslt30:Clause-5_6 a cov:Clause ;
+    cov:parentClause xslt30:Clause-5 ;
+    cov:clauseNumber "5.6" ;
+    cov:clauseTitle "Value Templates"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.6 Value Templates"@en .
+
+xslt30:Clause-5_7 a cov:Clause ;
+    cov:parentClause xslt30:Clause-5 ;
+    cov:clauseNumber "5.7" ;
+    cov:clauseTitle "Sequence Constructors"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.7 Sequence Constructors"@en .
+
+xslt30:Clause-5_8 a cov:Clause ;
+    cov:parentClause xslt30:Clause-5 ;
+    cov:clauseNumber "5.8" ;
+    cov:clauseTitle "URI References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "5.8 URI References"@en .
+
+xslt30:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ;
+    cov:clauseTitle "Template Rules"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "6 Template Rules"@en .
+
+xslt30:Clause-6_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-6 ;
+    cov:clauseNumber "6.1" ;
+    cov:clauseTitle "Defining Templates"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.1 Defining Templates"@en .
+
+xslt30:Clause-6_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-6 ;
+    cov:clauseNumber "6.2" ;
+    cov:clauseTitle "Defining Template Rules"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.2 Defining Template Rules"@en .
+
+xslt30:Clause-6_3 a cov:Clause ;
+    cov:parentClause xslt30:Clause-6 ;
+    cov:clauseNumber "6.3" ;
+    cov:clauseTitle "Applying Template Rules"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.3 Applying Template Rules"@en .
+
+xslt30:Clause-6_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-6 ;
+    cov:clauseNumber "6.4" ;
+    cov:clauseTitle "Conflict Resolution for Template Rules"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.4 Conflict Resolution for Template Rules"@en .
+
+xslt30:Clause-6_5 a cov:Clause ;
+    cov:parentClause xslt30:Clause-6 ;
+    cov:clauseNumber "6.5" ;
+    cov:clauseTitle "Default Priority for Template Rules"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.5 Default Priority for Template Rules"@en .
+
+xslt30:Clause-6_6 a cov:Clause ;
+    cov:parentClause xslt30:Clause-6 ;
+    cov:clauseNumber "6.6" ;
+    cov:clauseTitle "Modes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.6 Modes"@en .
+
+xslt30:Clause-6_7 a cov:Clause ;
+    cov:parentClause xslt30:Clause-6 ;
+    cov:clauseNumber "6.7" ;
+    cov:clauseTitle "Built-in Template Rules"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.7 Built-in Template Rules"@en .
+
+xslt30:Clause-6_8 a cov:Clause ;
+    cov:parentClause xslt30:Clause-6 ;
+    cov:clauseNumber "6.8" ;
+    cov:clauseTitle "Overriding Template Rules"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.8 Overriding Template Rules"@en .
+
+xslt30:Clause-6_9 a cov:Clause ;
+    cov:parentClause xslt30:Clause-6 ;
+    cov:clauseNumber "6.9" ;
+    cov:clauseTitle "Passing Parameters to Template Rules"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "6.9 Passing Parameters to Template Rules"@en .
+
+xslt30:Clause-7 a cov:Clause ;
+    cov:clauseNumber "7" ;
+    cov:clauseTitle "Repetition"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "7 Repetition"@en .
+
+xslt30:Clause-7_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-7 ;
+    cov:clauseNumber "7.1" ;
+    cov:clauseTitle "The xsl:for-each instruction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.1 The xsl:for-each instruction"@en .
+
+xslt30:Clause-7_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-7 ;
+    cov:clauseNumber "7.2" ;
+    cov:clauseTitle "The xsl:iterate Instruction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "7.2 The xsl:iterate Instruction"@en .
+
+xslt30:Clause-8 a cov:Clause ;
+    cov:clauseNumber "8" ;
+    cov:clauseTitle "Conditional Processing"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "8 Conditional Processing"@en .
+
+xslt30:Clause-8_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-8 ;
+    cov:clauseNumber "8.1" ;
+    cov:clauseTitle "Conditional Processing with xsl:if"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.1 Conditional Processing with xsl:if"@en .
+
+xslt30:Clause-8_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-8 ;
+    cov:clauseNumber "8.2" ;
+    cov:clauseTitle "Conditional Processing with xsl:choose"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.2 Conditional Processing with xsl:choose"@en .
+
+xslt30:Clause-8_3 a cov:Clause ;
+    cov:parentClause xslt30:Clause-8 ;
+    cov:clauseNumber "8.3" ;
+    cov:clauseTitle "Try/Catch"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.3 Try/Catch"@en .
+
+xslt30:Clause-8_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-8 ;
+    cov:clauseNumber "8.4" ;
+    cov:clauseTitle "Conditional Content Construction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "8.4 Conditional Content Construction"@en .
+
+xslt30:Clause-8_4_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-8_4 ;
+    cov:clauseNumber "8.4.1" ;
+    cov:clauseTitle "The xsl:where-populated instruction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.4.1 The xsl:where-populated instruction"@en .
+
+xslt30:Clause-8_4_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-8_4 ;
+    cov:clauseNumber "8.4.2" ;
+    cov:clauseTitle "The xsl:on-empty instruction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.4.2 The xsl:on-empty instruction"@en .
+
+xslt30:Clause-8_4_3 a cov:Clause ;
+    cov:parentClause xslt30:Clause-8_4 ;
+    cov:clauseNumber "8.4.3" ;
+    cov:clauseTitle "The xsl:on-non-empty instruction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.4.3 The xsl:on-non-empty instruction"@en .
+
+xslt30:Clause-8_4_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-8_4 ;
+    cov:clauseNumber "8.4.4" ;
+    cov:clauseTitle "Evaluating xsl:on-empty and xsl:on-non-empty Instructions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "8.4.4 Evaluating xsl:on-empty and xsl:on-non-empty Instructions"@en .
+
+xslt30:Clause-9 a cov:Clause ;
+    cov:clauseNumber "9" ;
+    cov:clauseTitle "Variables and Parameters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "9 Variables and Parameters"@en .
+
+xslt30:Clause-9_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-9 ;
+    cov:clauseNumber "9.1" ;
+    cov:clauseTitle "Variables"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.1 Variables"@en .
+
+xslt30:Clause-9_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-9 ;
+    cov:clauseNumber "9.2" ;
+    cov:clauseTitle "Parameters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.2 Parameters"@en .
+
+xslt30:Clause-9_3 a cov:Clause ;
+    cov:parentClause xslt30:Clause-9 ;
+    cov:clauseNumber "9.3" ;
+    cov:clauseTitle "Values of Variables and Parameters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.3 Values of Variables and Parameters"@en .
+
+xslt30:Clause-9_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-9 ;
+    cov:clauseNumber "9.4" ;
+    cov:clauseTitle "Creating Implicit Document Nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.4 Creating Implicit Document Nodes"@en .
+
+xslt30:Clause-9_5 a cov:Clause ;
+    cov:parentClause xslt30:Clause-9 ;
+    cov:clauseNumber "9.5" ;
+    cov:clauseTitle "Global Variables and Parameters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.5 Global Variables and Parameters"@en .
+
+xslt30:Clause-9_6 a cov:Clause ;
+    cov:parentClause xslt30:Clause-9 ;
+    cov:clauseNumber "9.6" ;
+    cov:clauseTitle "Static Variables and Parameters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.6 Static Variables and Parameters"@en .
+
+xslt30:Clause-9_7 a cov:Clause ;
+    cov:parentClause xslt30:Clause-9 ;
+    cov:clauseNumber "9.7" ;
+    cov:clauseTitle "Static Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.7 Static Expressions"@en .
+
+xslt30:Clause-9_8 a cov:Clause ;
+    cov:parentClause xslt30:Clause-9 ;
+    cov:clauseNumber "9.8" ;
+    cov:clauseTitle "Local Variables and Parameters"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.8 Local Variables and Parameters"@en .
+
+xslt30:Clause-9_9 a cov:Clause ;
+    cov:parentClause xslt30:Clause-9 ;
+    cov:clauseNumber "9.9" ;
+    cov:clauseTitle "Scope of Variables"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.9 Scope of Variables"@en .
+
+xslt30:Clause-9_10 a cov:Clause ;
+    cov:parentClause xslt30:Clause-9 ;
+    cov:clauseNumber "9.10" ;
+    cov:clauseTitle "Setting Parameter Values"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.10 Setting Parameter Values"@en .
+
+xslt30:Clause-9_11 a cov:Clause ;
+    cov:parentClause xslt30:Clause-9 ;
+    cov:clauseNumber "9.11" ;
+    cov:clauseTitle "Circular Definitions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "9.11 Circular Definitions"@en .
+
+xslt30:Clause-10 a cov:Clause ;
+    cov:clauseNumber "10" ;
+    cov:clauseTitle "Callable Components"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "10 Callable Components"@en .
+
+xslt30:Clause-10_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-10 ;
+    cov:clauseNumber "10.1" ;
+    cov:clauseTitle "Named Templates"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "10.1 Named Templates"@en .
+
+xslt30:Clause-10_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-10 ;
+    cov:clauseNumber "10.2" ;
+    cov:clauseTitle "Named Attribute Sets"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "10.2 Named Attribute Sets"@en .
+
+xslt30:Clause-10_3 a cov:Clause ;
+    cov:parentClause xslt30:Clause-10 ;
+    cov:clauseNumber "10.3" ;
+    cov:clauseTitle "Stylesheet Functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "10.3 Stylesheet Functions"@en .
+
+xslt30:Clause-10_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-10 ;
+    cov:clauseNumber "10.4" ;
+    cov:clauseTitle "Dynamic XPath Evaluation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "10.4 Dynamic XPath Evaluation"@en .
+
+xslt30:Clause-11 a cov:Clause ;
+    cov:clauseNumber "11" ;
+    cov:clauseTitle "Creating Nodes and Sequences"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "11 Creating Nodes and Sequences"@en .
+
+xslt30:Clause-11_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-11 ;
+    cov:clauseNumber "11.1" ;
+    cov:clauseTitle "Literal Result Elements"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "11.1 Literal Result Elements"@en .
+
+xslt30:Clause-11_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-11 ;
+    cov:clauseNumber "11.2" ;
+    cov:clauseTitle "Creating Element Nodes Using xsl:element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "11.2 Creating Element Nodes Using xsl:element"@en .
+
+xslt30:Clause-11_3 a cov:Clause ;
+    cov:parentClause xslt30:Clause-11 ;
+    cov:clauseNumber "11.3" ;
+    cov:clauseTitle "Creating Attribute Nodes Using xsl:attribute"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "11.3 Creating Attribute Nodes Using xsl:attribute"@en .
+
+xslt30:Clause-11_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-11 ;
+    cov:clauseNumber "11.4" ;
+    cov:clauseTitle "Creating Text Nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "11.4 Creating Text Nodes"@en .
+
+xslt30:Clause-11_5 a cov:Clause ;
+    cov:parentClause xslt30:Clause-11 ;
+    cov:clauseNumber "11.5" ;
+    cov:clauseTitle "Creating Document Nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "11.5 Creating Document Nodes"@en .
+
+xslt30:Clause-11_6 a cov:Clause ;
+    cov:parentClause xslt30:Clause-11 ;
+    cov:clauseNumber "11.6" ;
+    cov:clauseTitle "Creating Processing Instructions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "11.6 Creating Processing Instructions"@en .
+
+xslt30:Clause-11_7 a cov:Clause ;
+    cov:parentClause xslt30:Clause-11 ;
+    cov:clauseNumber "11.7" ;
+    cov:clauseTitle "Creating Namespace Nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "11.7 Creating Namespace Nodes"@en .
+
+xslt30:Clause-11_8 a cov:Clause ;
+    cov:parentClause xslt30:Clause-11 ;
+    cov:clauseNumber "11.8" ;
+    cov:clauseTitle "Creating Comments"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "11.8 Creating Comments"@en .
+
+xslt30:Clause-11_9 a cov:Clause ;
+    cov:parentClause xslt30:Clause-11 ;
+    cov:clauseNumber "11.9" ;
+    cov:clauseTitle "Copying Nodes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "11.9 Copying Nodes"@en .
+
+xslt30:Clause-11_10 a cov:Clause ;
+    cov:parentClause xslt30:Clause-11 ;
+    cov:clauseNumber "11.10" ;
+    cov:clauseTitle "Constructing Sequences"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "11.10 Constructing Sequences"@en .
+
+xslt30:Clause-12 a cov:Clause ;
+    cov:clauseNumber "12" ;
+    cov:clauseTitle "Numbering"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "12 Numbering"@en .
+
+xslt30:Clause-12_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-12 ;
+    cov:clauseNumber "12.2" ;
+    cov:clauseTitle "Formatting a Supplied Number"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "12.2 Formatting a Supplied Number"@en .
+
+xslt30:Clause-12_3 a cov:Clause ;
+    cov:parentClause xslt30:Clause-12 ;
+    cov:clauseNumber "12.3" ;
+    cov:clauseTitle "Numbering based on Position in a Document"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "12.3 Numbering based on Position in a Document"@en .
+
+xslt30:Clause-12_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-12 ;
+    cov:clauseNumber "12.4" ;
+    cov:clauseTitle "Number to String Conversion Attributes"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "12.4 Number to String Conversion Attributes"@en .
+
+xslt30:Clause-13 a cov:Clause ;
+    cov:clauseNumber "13" ;
+    cov:clauseTitle "Sorting"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "13 Sorting"@en .
+
+xslt30:Clause-13_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-13 ;
+    cov:clauseNumber "13.1" ;
+    cov:clauseTitle "The xsl:sort Element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "13.1 The xsl:sort Element"@en .
+
+xslt30:Clause-13_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-13 ;
+    cov:clauseNumber "13.2" ;
+    cov:clauseTitle "Creating a Sorted Sequence"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "13.2 Creating a Sorted Sequence"@en .
+
+xslt30:Clause-13_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-13 ;
+    cov:clauseNumber "13.4" ;
+    cov:clauseTitle "The Unicode Collation Algorithm"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "13.4 The Unicode Collation Algorithm"@en .
+
+xslt30:Clause-14 a cov:Clause ;
+    cov:clauseNumber "14" ;
+    cov:clauseTitle "Grouping"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "14 Grouping"@en .
+
+xslt30:Clause-14_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-14 ;
+    cov:clauseNumber "14.1" ;
+    cov:clauseTitle "The xsl:for-each-group Element"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.1 The xsl:for-each-group Element"@en .
+
+xslt30:Clause-14_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-14 ;
+    cov:clauseNumber "14.2" ;
+    cov:clauseTitle "Accessing Information about the Current Group Value"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.2 Accessing Information about the Current Group Value"@en .
+
+xslt30:Clause-14_5 a cov:Clause ;
+    cov:parentClause xslt30:Clause-14 ;
+    cov:clauseNumber "14.5" ;
+    cov:clauseTitle "Non-Transitivity"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "14.5 Non-Transitivity"@en .
+
+xslt30:Clause-15 a cov:Clause ;
+    cov:clauseNumber "15" ;
+    cov:clauseTitle "Merging"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "15 Merging"@en .
+
+xslt30:Clause-15_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-15 ;
+    cov:clauseNumber "15.2" ;
+    cov:clauseTitle "The xsl:merge Instruction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "15.2 The xsl:merge Instruction"@en .
+
+xslt30:Clause-15_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-15 ;
+    cov:clauseNumber "15.4" ;
+    cov:clauseTitle "Streamable Merging"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "15.4 Streamable Merging"@en .
+
+xslt30:Clause-16 a cov:Clause ;
+    cov:clauseNumber "16" ;
+    cov:clauseTitle "Splitting"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "16 Splitting"@en .
+
+xslt30:Clause-16_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-16 ;
+    cov:clauseNumber "16.1" ;
+    cov:clauseTitle "The xsl:fork Instruction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "16.1 The xsl:fork Instruction"@en .
+
+xslt30:Clause-17 a cov:Clause ;
+    cov:clauseNumber "17" ;
+    cov:clauseTitle "Regular Expressions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "17 Regular Expressions"@en .
+
+xslt30:Clause-17_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-17 ;
+    cov:clauseNumber "17.1" ;
+    cov:clauseTitle "The xsl:analyze-string Instruction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.1 The xsl:analyze-string Instruction"@en .
+
+xslt30:Clause-17_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-17 ;
+    cov:clauseNumber "17.2" ;
+    cov:clauseTitle "fn:regex-group"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "17.2 fn:regex-group"@en .
+
+xslt30:Clause-18 a cov:Clause ;
+    cov:clauseNumber "18" ;
+    cov:clauseTitle "Streaming"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "18 Streaming"@en .
+
+xslt30:Clause-18_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-18 ;
+    cov:clauseNumber "18.1" ;
+    cov:clauseTitle "The xsl:source-document Instruction"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "18.1 The xsl:source-document Instruction"@en .
+
+xslt30:Clause-18_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-18 ;
+    cov:clauseNumber "18.2" ;
+    cov:clauseTitle "Accumulators"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "18.2 Accumulators"@en .
+
+xslt30:Clause-18_3 a cov:Clause ;
+    cov:parentClause xslt30:Clause-18 ;
+    cov:clauseNumber "18.3" ;
+    cov:clauseTitle "fn:copy-of"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "18.3 fn:copy-of"@en .
+
+xslt30:Clause-18_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-18 ;
+    cov:clauseNumber "18.4" ;
+    cov:clauseTitle "fn:snapshot"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "18.4 fn:snapshot"@en .
+
+xslt30:Clause-19 a cov:Clause ;
+    cov:clauseNumber "19" ;
+    cov:clauseTitle "Streamability"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "19 Streamability"@en .
+
+xslt30:Clause-20 a cov:Clause ;
+    cov:clauseNumber "20" ;
+    cov:clauseTitle "Additional Functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "20 Additional Functions"@en .
+
+xslt30:Clause-20_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-20 ;
+    cov:clauseNumber "20.1" ;
+    cov:clauseTitle "fn:document"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "20.1 fn:document"@en .
+
+xslt30:Clause-20_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-20 ;
+    cov:clauseNumber "20.2" ;
+    cov:clauseTitle "Keys"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "20.2 Keys"@en .
+
+xslt30:Clause-20_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-20 ;
+    cov:clauseNumber "20.4" ;
+    cov:clauseTitle "Miscellaneous Additional Functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "20.4 Miscellaneous Additional Functions"@en .
+
+xslt30:Clause-21 a cov:Clause ;
+    cov:clauseNumber "21" ;
+    cov:clauseTitle "Maps"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "21 Maps"@en .
+
+xslt30:Clause-21_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-21 ;
+    cov:clauseNumber "21.1" ;
+    cov:clauseTitle "The Type of a Map"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "21.1 The Type of a Map"@en .
+
+xslt30:Clause-21_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-21 ;
+    cov:clauseNumber "21.2" ;
+    cov:clauseTitle "Functions that Operate on Maps"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "21.2 Functions that Operate on Maps"@en .
+
+xslt30:Clause-21_3 a cov:Clause ;
+    cov:parentClause xslt30:Clause-21 ;
+    cov:clauseNumber "21.3" ;
+    cov:clauseTitle "Map Instructions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "21.3 Map Instructions"@en .
+
+xslt30:Clause-21_5 a cov:Clause ;
+    cov:parentClause xslt30:Clause-21 ;
+    cov:clauseNumber "21.5" ;
+    cov:clauseTitle "The Map Lookup Operator"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "21.5 The Map Lookup Operator"@en .
+
+xslt30:Clause-22 a cov:Clause ;
+    cov:clauseNumber "22" ;
+    cov:clauseTitle "Processing JSON Data"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "22 Processing JSON Data"@en .
+
+xslt30:Clause-23 a cov:Clause ;
+    cov:clauseNumber "23" ;
+    cov:clauseTitle "Diagnostics"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "23 Diagnostics"@en .
+
+xslt30:Clause-23_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-23 ;
+    cov:clauseNumber "23.1" ;
+    cov:clauseTitle "Messages"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "23.1 Messages"@en .
+
+xslt30:Clause-23_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-23 ;
+    cov:clauseNumber "23.2" ;
+    cov:clauseTitle "Assertions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "23.2 Assertions"@en .
+
+xslt30:Clause-24 a cov:Clause ;
+    cov:clauseNumber "24" ;
+    cov:clauseTitle "Extensibility and Fallback"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "24 Extensibility and Fallback"@en .
+
+xslt30:Clause-24_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-24 ;
+    cov:clauseNumber "24.1" ;
+    cov:clauseTitle "Extension Functions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "24.1 Extension Functions"@en .
+
+xslt30:Clause-24_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-24 ;
+    cov:clauseNumber "24.2" ;
+    cov:clauseTitle "Extension Instructions"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "24.2 Extension Instructions"@en .
+
+xslt30:Clause-25 a cov:Clause ;
+    cov:clauseNumber "25" ;
+    cov:clauseTitle "Transformation Results"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "25 Transformation Results"@en .
+
+xslt30:Clause-25_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-25 ;
+    cov:clauseNumber "25.1" ;
+    cov:clauseTitle "Creating Secondary Results"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "25.1 Creating Secondary Results"@en .
+
+xslt30:Clause-25_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-25 ;
+    cov:clauseNumber "25.2" ;
+    cov:clauseTitle "Restrictions on the use of xsl:result-document"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "25.2 Restrictions on the use of xsl:result-document"@en .
+
+xslt30:Clause-25_3 a cov:Clause ;
+    cov:parentClause xslt30:Clause-25 ;
+    cov:clauseNumber "25.3" ;
+    cov:clauseTitle "The Current Output URI"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "25.3 The Current Output URI"@en .
+
+xslt30:Clause-25_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-25 ;
+    cov:clauseNumber "25.4" ;
+    cov:clauseTitle "Validation"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "25.4 Validation"@en .
+
+xslt30:Clause-26 a cov:Clause ;
+    cov:clauseNumber "26" ;
+    cov:clauseTitle "Serialization"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "26 Serialization"@en .
+
+xslt30:Clause-26_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-26 ;
+    cov:clauseNumber "26.1" ;
+    cov:clauseTitle "Character Maps"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "26.1 Character Maps"@en .
+
+xslt30:Clause-26_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-26 ;
+    cov:clauseNumber "26.2" ;
+    cov:clauseTitle "Disabling Output Escaping"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "26.2 Disabling Output Escaping"@en .
+
+xslt30:Clause-27 a cov:Clause ;
+    cov:clauseNumber "27" ;
+    cov:clauseTitle "Conformance"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "27 Conformance"@en .
+
+xslt30:Clause-27_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-27 ;
+    cov:clauseNumber "27.1" ;
+    cov:clauseTitle "Basic XSLT Processor"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "27.1 Basic XSLT Processor"@en .
+
+xslt30:Clause-27_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-27 ;
+    cov:clauseNumber "27.2" ;
+    cov:clauseTitle "Schema-Awareness Conformance Feature"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "27.2 Schema-Awareness Conformance Feature"@en .
+
+xslt30:Clause-27_3 a cov:Clause ;
+    cov:parentClause xslt30:Clause-27 ;
+    cov:clauseNumber "27.3" ;
+    cov:clauseTitle "Serialization Feature"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "27.3 Serialization Feature"@en .
+
+xslt30:Clause-27_4 a cov:Clause ;
+    cov:parentClause xslt30:Clause-27 ;
+    cov:clauseNumber "27.4" ;
+    cov:clauseTitle "Compatibility Features"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "27.4 Compatibility Features"@en .
+
+xslt30:Clause-27_5 a cov:Clause ;
+    cov:parentClause xslt30:Clause-27 ;
+    cov:clauseNumber "27.5" ;
+    cov:clauseTitle "Streaming Feature"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "27.5 Streaming Feature"@en .
+
+xslt30:Clause-27_6 a cov:Clause ;
+    cov:parentClause xslt30:Clause-27 ;
+    cov:clauseNumber "27.6" ;
+    cov:clauseTitle "Dynamic Evaluation Feature"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "27.6 Dynamic Evaluation Feature"@en .
+
+xslt30:Clause-27_7 a cov:Clause ;
+    cov:parentClause xslt30:Clause-27 ;
+    cov:clauseNumber "27.7" ;
+    cov:clauseTitle "XPath 3.1 Feature"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "27.7 XPath 3.1 Feature"@en .
+
+xslt30:Clause-27_8 a cov:Clause ;
+    cov:parentClause xslt30:Clause-27 ;
+    cov:clauseNumber "27.8" ;
+    cov:clauseTitle "Higher-Order Functions Feature"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "27.8 Higher-Order Functions Feature"@en .
+
+xslt30:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ;
+    cov:clauseTitle "References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf false ;
+    rdfs:label "A References"@en .
+
+xslt30:Clause-A_1 a cov:Clause ;
+    cov:parentClause xslt30:Clause-A ;
+    cov:clauseNumber "A.1" ;
+    cov:clauseTitle "Normative References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "A.1 Normative References"@en .
+
+xslt30:Clause-A_2 a cov:Clause ;
+    cov:parentClause xslt30:Clause-A ;
+    cov:clauseNumber "A.2" ;
+    cov:clauseTitle "Other References"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "A.2 Other References"@en .
+
+xslt30:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ;
+    cov:clauseTitle "XML Representation of JSON"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "B XML Representation of JSON"@en .
+
+xslt30:Clause-H a cov:Clause ;
+    cov:clauseNumber "H" ;
+    cov:clauseTitle "Schemas for XSLT 3.0 Stylesheets"@en ;
+    cov:isNormative true ;
+    cov:owningPhase "P2" ;
+    cov:isLeaf true ;
+    rdfs:label "H Schemas for XSLT 3.0 Stylesheets"@en .

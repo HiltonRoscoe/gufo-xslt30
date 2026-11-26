@@ -1,0 +1,115 @@
+@prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+@prefix xdm: <https://hiltonroscoe.com/ns/gufo/xdm#> .
+@prefix xpath31: <https://hiltonroscoe.com/ns/gufo/xpath31#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/xslt30#stylesheet-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/xslt30#stylesheet> ,
+                <https://hiltonroscoe.com/ns/gufo/xdm#> ,
+                <https://hiltonroscoe.com/ns/gufo/xpath31#language> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XSLT 3.0 examples"@en ;
+    rdfs:comment "One stylesheet, one template rule, one transformation with two source documents and a secondary result, and one static error."@en .
+
+xslt30:sampleRecommendation a xslt30:Xslt30Recommendation ;
+    markup:defines xslt30:sampleLanguage .
+
+xslt30:sampleLanguage a xslt30:Xslt30Language .
+xslt30:sampleProcessor a xslt30:XsltProcessor .
+
+xslt30:sampleBehavior a xslt30:BackwardsCompatibility ;
+    gufo:inheresIn xslt30:sampleProcessor .
+
+xslt30:sampleFeature a xslt30:XPath31Feature ;
+    gufo:inheresIn xslt30:sampleProcessor .
+
+xslt30:sampleStylesheet a xslt30:Stylesheet ;
+    xslt30:hasTopLevelPackage xslt30:samplePackage ;
+    xslt30:hasLibraryPackage xslt30:sampleLibrary .
+
+xslt30:samplePackage a xslt30:Package ;
+    xslt30:hasPrincipalModule xslt30:sampleModule ;
+    xslt30:hasModule xslt30:sampleModule .
+
+xslt30:sampleLibrary a xslt30:Package ;
+    xslt30:hasPrincipalModule xslt30:sampleLibraryModule ;
+    xslt30:hasModule xslt30:sampleLibraryModule .
+
+xslt30:sampleModule a xslt30:StandardStylesheetModule ;
+    xslt30:importPrecedence "1"^^xsd:integer .
+
+xslt30:sampleImported a xslt30:StandardStylesheetModule ;
+    xslt30:importPrecedence "0"^^xsd:integer .
+
+xslt30:sampleLibraryModule a xslt30:StandardStylesheetModule ;
+    xslt30:importPrecedence "0"^^xsd:integer .
+
+xslt30:sampleImport a xslt30:Import ;
+    xslt30:importsModule xslt30:sampleImported .
+
+xslt30:sampleUse a xslt30:UsePackage ;
+    xslt30:usesPackage xslt30:sampleLibrary .
+
+xslt30:sampleMode a xslt30:Mode ;
+    xslt30:containsRule xslt30:sampleTemplate .
+
+xslt30:samplePattern a xslt30:SelectionPattern .
+xslt30:sampleBody a xslt30:SequenceConstructor ;
+    xdm:hasMember xslt30:sampleApply ;
+    xslt30:evaluatesTo xslt30:sampleResult .
+
+xslt30:sampleTemplate a xslt30:TemplateRule , xslt30:NamedTemplate ;
+    xslt30:hasMatch xslt30:samplePattern ;
+    xslt30:hasBody xslt30:sampleBody ;
+    xslt30:hasMode xslt30:sampleMode ;
+    xslt30:priorityValue "0.5"^^xsd:decimal .
+
+xslt30:sampleSelect a xpath31:Expression .
+xslt30:sampleApply a xslt30:ApplyTemplates ;
+    xslt30:hasSelect xslt30:sampleSelect .
+
+xslt30:sampleFunction a xslt30:StylesheetFunction .
+xslt30:sampleVariable a xslt30:GlobalVariable ;
+    xslt30:bindsSequence xslt30:sampleResult .
+
+xslt30:sampleSource a xdm:DocumentNode .
+xslt30:sampleExtra a xdm:DocumentNode .
+xslt30:sampleElement a xdm:ElementNode .
+xslt30:sampleResult a xdm:Sequence ;
+    xdm:hasMember xslt30:sampleElement .
+xslt30:sampleSecondary a xdm:DocumentNode .
+
+xslt30:sampleFocus a xpath31:Focus ;
+    xpath31:contextItem xslt30:sampleElement ;
+    xpath31:contextPosition "1"^^xsd:positiveInteger ;
+    xpath31:contextSize "1"^^xsd:nonNegativeInteger .
+
+xslt30:sampleStatic a xslt30:XsltStaticContext .
+xslt30:sampleDynamic a xslt30:XsltDynamicContext ;
+    xpath31:hasStaticContext xslt30:sampleStatic ;
+    xpath31:hasFocus xslt30:sampleFocus ;
+    xslt30:currentMode xslt30:sampleMode ;
+    xslt30:currentTemplate xslt30:sampleTemplate ;
+    xslt30:currentGroup xslt30:sampleResult .
+
+xslt30:sampleAnalysis a xslt30:StylesheetAnalysis ;
+    xslt30:analyzes xslt30:sampleStylesheet ;
+    xslt30:performedBy xslt30:sampleProcessor .
+
+xslt30:sampleTransformation a xslt30:Transformation ;
+    xslt30:hasStylesheet xslt30:sampleStylesheet ;
+    xslt30:performedBy xslt30:sampleProcessor ;
+    xslt30:hasPrincipalSource xslt30:sampleSource ;
+    xslt30:hasInputDocument xslt30:sampleSource ;
+    xslt30:hasInputDocument xslt30:sampleExtra ;
+    xslt30:hasPrincipalResult xslt30:sampleResult ;
+    xslt30:hasSecondaryResult xslt30:sampleSecondary .
+
+xslt30:sampleStaticError a xslt30:StaticError ;
+    xslt30:raisedFor xslt30:sampleTemplate .

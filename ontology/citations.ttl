@@ -1,0 +1,130 @@
+@prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This module imports the citation vocabulary.
+# The spine does not. Where cit:citedEdition differs from cit:modeledEdition,
+# no audited file imports that ontology.
+# XDM 3.0 and XPath 3.0 are the baseline the recommendation requires.
+# They are not modeledBy the 3.1 IRIs. The 3.1 IRIs are imported because
+# section 27.7 names those recommendations and the board pins those owners
+# for sequence, node, and expression.
+
+<https://hiltonroscoe.com/ns/gufo/xslt30#citations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO XSLT 3.0 citation records"@en ;
+    rdfs:comment "References of the recommendation of 8 June 2017. XDM 3.1 and XPath 3.1 are the imports. Earlier XSLT editions are citations."@en .
+
+xslt30:pinnedRecommendation a markup:Recommendation ;
+    rdfs:label "XSL Transformations (XSLT) Version 3.0, 8 June 2017"@en ;
+    rdfs:comment "The pinned recommendation."@en .
+
+xslt30:xdm31 a markup:ReferencedPublication ;
+    rdfs:label "XQuery and XPath Data Model 3.1, 21 March 2017"@en ;
+    cit:citedEdition "XQuery and XPath Data Model 3.1, 21 March 2017" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xdm#> ;
+    rdfs:comment "Section 27.7 requires this edition when the XPath 3.1 feature is claimed. The spine imports the owner. Sequences, nodes, maps, arrays, and function items stay there."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xdm#> cit:modeledEdition "XQuery and XPath Data Model 3.1, 21 March 2017" .
+
+xslt30:xdm30 a markup:ReferencedPublication ;
+    rdfs:label "XQuery and XPath Data Model 3.0, 8 April 2014"@en ;
+    cit:citedEdition "XQuery and XPath Data Model 3.0, 8 April 2014" ;
+    rdfs:comment "Section 4.2 requires this edition for every processor, augmented with maps. No 3.0 ontology is imported. The class of a node is not redeclared."@en .
+
+xslt30:xpath31 a markup:ReferencedPublication ;
+    rdfs:label "XML Path Language (XPath) 3.1, 21 March 2017"@en ;
+    cit:citedEdition "XML Path Language (XPath) 3.1, 21 March 2017" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath31#> ;
+    rdfs:comment "Section 27.7 requires this edition when the feature is claimed. The spine imports it. An expression is that class."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath31#> cit:modeledEdition "XML Path Language (XPath) 3.1, 21 March 2017" .
+
+xslt30:xpath30 a markup:ReferencedPublication ;
+    rdfs:label "XML Path Language (XPath) 3.0, 8 April 2014"@en ;
+    cit:citedEdition "XML Path Language (XPath) 3.0, 8 April 2014" ;
+    rdfs:comment "Basic conformance includes the mandatory requirements of this edition. It is not modeledBy the 3.1 ontology."@en .
+
+xslt30:xslt10 a markup:ReferencedPublication ;
+    rdfs:label "XSL Transformations (XSLT) Version 1.0, 16 November 1999"@en ;
+    cit:citedEdition "XSL Transformations (XSLT) Version 1.0, 16 November 1999" ;
+    rdfs:comment "An earlier edition. Not this document. Not an import. Backwards-compatible behavior is a mode of a processor."@en .
+
+xslt30:xslt20 a markup:ReferencedPublication ;
+    rdfs:label "XSL Transformations (XSLT) Version 2.0 (Second Edition), 23 January 2007"@en ;
+    cit:citedEdition "XSL Transformations (XSLT) Version 2.0 (Second Edition), 23 January 2007" ;
+    rdfs:comment "An earlier edition. Not this document. Not an import."@en .
+
+xslt30:xml a markup:ReferencedPublication ;
+    rdfs:label "XML 1.0 or XML 1.1, edition implementation-defined"@en ;
+    cit:citedEdition "XML 1.0 no earlier than the Third Edition, edition implementation-defined, or XML 1.1" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "Section 4.1 leaves the accepted XML versions implementation-defined. That is not the Fifth Edition of 26 November 2008. A template aligns with an element and is not a subclass of it. Not imported."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+xslt30:xml11 a markup:ReferencedPublication ;
+    rdfs:label "XML 1.1 (Second Edition), 16 August 2006"@en ;
+    cit:citedEdition "XML 1.1 (Second Edition), 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml11#> ;
+    rdfs:comment "Named in the bibliography. Support is implementation-defined. Not imported."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml11#> cit:modeledEdition "XML 1.1 (Second Edition), 16 August 2006" .
+
+xslt30:namespaces a markup:ReferencedPublication ;
+    rdfs:label "Namespaces in XML 1.0 or Namespaces in XML 1.1"@en ;
+    cit:citedEdition "Namespaces in XML 1.0 (Third Edition), 8 December 2009, or Namespaces in XML 1.1 (Second Edition), 16 August 2006; which versions are supported is implementation-defined" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "The pair that a processor supports is implementation-defined. Not imported."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" .
+
+xslt30:xpath10 a markup:ReferencedPublication ;
+    rdfs:label "XPath 1.0 compatibility behavior"@en ;
+    cit:citedEdition "XML Path Language (XPath) Version 1.0, 16 November 1999" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xpath10#> ;
+    rdfs:comment "Section 3.9 sets XPath 1.0 compatibility mode when an element is processed with XSLT 1.0 behavior. The incorporated expression language of this recommendation is not the 1999 language. Not imported."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xpath10#> cit:modeledEdition "XPath 1.0, 16 November 1999" .
+
+xslt30:functions31 a markup:ReferencedPublication ;
+    rdfs:label "XQuery and XPath Functions and Operators 3.1, 21 March 2017"@en ;
+    cit:citedEdition "XQuery and XPath Functions and Operators 3.1, 21 March 2017" ;
+    rdfs:comment "Not imported. Function bodies stay with https://hiltonroscoe.com/ns/gufo/xpath-functions#."@en .
+
+xslt30:functions30 a markup:ReferencedPublication ;
+    rdfs:label "XQuery and XPath Functions and Operators 3.0, 8 April 2014"@en ;
+    cit:citedEdition "XQuery and XPath Functions and Operators 3.0, 8 April 2014" ;
+    rdfs:comment "The function library of basic conformance. Not imported."@en .
+
+xslt30:serialization31 a markup:ReferencedPublication ;
+    rdfs:label "XSLT and XQuery Serialization 3.1, 21 March 2017"@en ;
+    cit:citedEdition "XSLT and XQuery Serialization 3.1, 21 March 2017" ;
+    rdfs:comment "Not imported. Serialization parameters stay with https://hiltonroscoe.com/ns/gufo/serialization#."@en .
+
+xslt30:serialization30 a markup:ReferencedPublication ;
+    rdfs:label "XSLT and XQuery Serialization 3.0, 8 April 2014"@en ;
+    cit:citedEdition "XSLT and XQuery Serialization 3.0, 8 April 2014" ;
+    rdfs:comment "The serialization specification of the optional serialization feature when the XPath 3.1 feature is off. Not imported."@en .
+
+xslt30:infoset a markup:ReferencedPublication ;
+    rdfs:label "XML Information Set (Second Edition), 4 February 2004"@en ;
+    cit:citedEdition "XML Information Set (Second Edition), 4 February 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/infoset#> ;
+    rdfs:comment "Construction of an XDM tree is outside this recommendation. This ontology does not import the infoset and does not subclass an information item."@en .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#> cit:modeledEdition "XML Information Set (Second Edition), 4 February 2004" .
+
+xslt30:schema10 a markup:ReferencedPublication ;
+    rdfs:label "XML Schema 1.0, 28 October 2004"@en ;
+    cit:citedEdition "XML Schema Part 1 and Part 2, Second Edition, 28 October 2004" ;
+    rdfs:comment "Schema-aware processing may use this edition. Which edition is used is implementation-defined. Not imported."@en .
+
+xslt30:schema11 a markup:ReferencedPublication ;
+    rdfs:label "XML Schema 1.1, 5 April 2012"@en ;
+    cit:citedEdition "W3C XML Schema Definition Language (XSD) 1.1, 5 April 2012" ;
+    rdfs:comment "Schema-aware processing may use this edition. Not imported here. Datatype values used by XDM stay in the imported XDM closure."@en .

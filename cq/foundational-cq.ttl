@@ -1,0 +1,51 @@
+@prefix xslt30: <https://hiltonroscoe.com/ns/gufo/xslt30#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. The scaffold asks only that the spine imports
+# gUFO, markup, XDM, and XPath 3.1. A negative entailment does not pass.
+<https://hiltonroscoe.com/ns/gufo/xslt30#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO XSLT 3.0 competency questions"@en ;
+    rdfs:comment "The spine imports gUFO, markup, XDM, and XPath 3.1. No domain class is declared."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xslt30#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xslt30#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt30#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xslt30#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt30#cq-imports-xdm> a cq:Question ;
+    cq:id "imports-xdm" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xslt30#> owl:imports <https://hiltonroscoe.com/ns/gufo/xdm#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/xslt30#cq-imports-xpath31> a cq:Question ;
+    cq:id "imports-xpath31" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/xslt30#> owl:imports <https://hiltonroscoe.com/ns/gufo/xpath31#> }
+        """ .

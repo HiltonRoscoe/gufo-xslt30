@@ -1,0 +1,17 @@
+context ApplyTemplatesCtx
+
+sets
+  Phase
+  ApplyTemplates
+  Item
+  TemplateRule
+  Mode
+
+constants
+  pending
+  ruleSelected
+
+axioms
+  @phases partition(Phase,{pending},{ruleSelected})
+
+end

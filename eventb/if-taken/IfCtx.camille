@@ -1,0 +1,16 @@
+context IfCtx
+
+sets
+  Phase
+  IfInstruction
+  Expression
+  Sequence
+
+constants
+  pending
+  taken
+
+axioms
+  @phases partition(Phase,{pending},{taken})
+
+end

@@ -1,0 +1,42 @@
+machine ApplyTemplatesSelect_flag
+
+refines ApplyTemplatesSelect
+
+sees ApplyTemplatesCtx
+
+variables
+  phase
+  ruleSelectedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @ruleSelectedFlag_ty ruleSelectedFlag∈BOOL
+  @glue_ruleSelectedFlag phase=ruleSelected⇔ruleSelectedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 ruleSelectedFlag ≔ FALSE
+  end
+
+  event selectRule
+  refines selectRule
+  any
+    instruction
+    item
+    rule
+    mode
+  where
+    @g1 phase=pending
+    @g2 instruction∈ApplyTemplates
+    @g3 item∈Item
+    @g4 rule∈TemplateRule
+    @g5 mode∈Mode
+  then
+    @a1 phase ≔ ruleSelected
+    @a2 ruleSelectedFlag ≔ TRUE
+  end
+
+end

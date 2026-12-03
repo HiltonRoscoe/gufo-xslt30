@@ -1,0 +1,15 @@
+context CommentCtx
+
+sets
+  Phase
+  CommentInstruction
+  CommentNode
+
+constants
+  pending
+  constructed
+
+axioms
+  @phases partition(Phase,{pending},{constructed})
+
+end

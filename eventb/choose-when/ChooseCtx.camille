@@ -1,0 +1,15 @@
+context ChooseCtx
+
+sets
+  Phase
+  Choose
+  Sequence
+
+constants
+  pending
+  whenTaken
+
+axioms
+  @phases partition(Phase,{pending},{whenTaken})
+
+end

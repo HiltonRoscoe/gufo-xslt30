@@ -1,0 +1,30 @@
+machine SequenceInstYield
+
+sees SequenceInstCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event yieldSeq
+  any
+    instruction
+    result
+  where
+    @g1 phase=pending
+    @g2 instruction∈SequenceInstruction
+    @g3 result∈Sequence
+  then
+    @a1 phase ≔ yielded
+  end
+
+end

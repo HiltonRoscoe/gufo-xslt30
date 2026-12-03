@@ -1,0 +1,15 @@
+context EmbeddedCtx
+
+sets
+  Phase
+  EmbeddedStylesheetModule
+  StylesheetModule
+
+constants
+  pending
+  extracted
+
+axioms
+  @phases partition(Phase,{pending},{extracted})
+
+end

@@ -1,0 +1,15 @@
+context ResultDocumentCtx
+
+sets
+  Phase
+  ResultDocument
+  Sequence
+
+constants
+  pending
+  delivered
+
+axioms
+  @phases partition(Phase,{pending},{delivered})
+
+end

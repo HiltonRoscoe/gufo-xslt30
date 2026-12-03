@@ -1,0 +1,15 @@
+context IterateCtx
+
+sets
+  Phase
+  Iterate
+  Item
+
+constants
+  pending
+  stepped
+
+axioms
+  @phases partition(Phase,{pending},{stepped})
+
+end

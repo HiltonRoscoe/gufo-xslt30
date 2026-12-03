@@ -1,0 +1,32 @@
+machine CopyNode
+
+sees CopyCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event copyNode
+  any
+    instruction
+    source
+    copy
+  where
+    @g1 phase=pending
+    @g2 instruction∈Copy
+    @g3 source∈Node
+    @g4 copy∈Node
+  then
+    @a1 phase ≔ copied
+  end
+
+end

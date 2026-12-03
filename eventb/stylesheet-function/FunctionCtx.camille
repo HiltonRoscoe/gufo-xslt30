@@ -1,0 +1,16 @@
+context FunctionCtx
+
+sets
+  Phase
+  StylesheetFunction
+  FunctionItem
+  Sequence
+
+constants
+  pending
+  returned
+
+axioms
+  @phases partition(Phase,{pending},{returned})
+
+end

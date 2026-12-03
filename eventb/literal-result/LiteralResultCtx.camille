@@ -1,0 +1,15 @@
+context LiteralResultCtx
+
+sets
+  Phase
+  LiteralResultElement
+  ElementNode
+
+constants
+  pending
+  constructed
+
+axioms
+  @phases partition(Phase,{pending},{constructed})
+
+end

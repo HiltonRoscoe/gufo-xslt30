@@ -1,0 +1,36 @@
+machine BreakFinish_flag
+
+refines BreakFinish
+
+sees BreakCtx
+
+variables
+  phase
+  brokenFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @brokenFlag_ty brokenFlag∈BOOL
+  @glue_brokenFlag phase=broken⇔brokenFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ iterating
+    @a2 brokenFlag ≔ FALSE
+  end
+
+  event finish
+  refines finish
+  any
+    instruction
+  where
+    @g1 phase=iterating
+    @g2 instruction∈BreakInstruction
+  then
+    @a1 phase ≔ broken
+    @a2 brokenFlag ≔ TRUE
+  end
+
+end

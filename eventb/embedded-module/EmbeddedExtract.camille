@@ -1,0 +1,30 @@
+machine EmbeddedExtract
+
+sees EmbeddedCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event extract
+  any
+    embedded
+    module
+  where
+    @g1 phase=pending
+    @g2 embedded∈EmbeddedStylesheetModule
+    @g3 module∈StylesheetModule
+  then
+    @a1 phase ≔ extracted
+  end
+
+end

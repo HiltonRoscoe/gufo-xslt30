@@ -1,0 +1,38 @@
+machine SourceDocumentFocus_flag
+
+refines SourceDocumentFocus
+
+sees SourceDocumentCtx
+
+variables
+  phase
+  focusedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @focusedFlag_ty focusedFlag∈BOOL
+  @glue_focusedFlag phase=focused⇔focusedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 focusedFlag ≔ FALSE
+  end
+
+  event focus
+  refines focus
+  any
+    instruction
+    doc
+  where
+    @g1 phase=pending
+    @g2 instruction∈SourceDocumentInstruction
+    @g3 doc∈DocumentNode
+  then
+    @a1 phase ≔ focused
+    @a2 focusedFlag ≔ TRUE
+  end
+
+end

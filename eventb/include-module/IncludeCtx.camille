@@ -1,0 +1,15 @@
+context IncludeCtx
+
+sets
+  Phase
+  Include
+  StylesheetModule
+
+constants
+  pending
+  incorporated
+
+axioms
+  @phases partition(Phase,{pending},{incorporated})
+
+end

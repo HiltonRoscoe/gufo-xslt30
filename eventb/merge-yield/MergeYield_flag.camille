@@ -1,0 +1,38 @@
+machine MergeYield_flag
+
+refines MergeYield
+
+sees MergeCtx
+
+variables
+  phase
+  mergedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @mergedFlag_ty mergedFlag∈BOOL
+  @glue_mergedFlag phase=merged⇔mergedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 mergedFlag ≔ FALSE
+  end
+
+  event mergeSeq
+  refines mergeSeq
+  any
+    instruction
+    result
+  where
+    @g1 phase=pending
+    @g2 instruction∈Merge
+    @g3 result∈Sequence
+  then
+    @a1 phase ≔ merged
+    @a2 mergedFlag ≔ TRUE
+  end
+
+end

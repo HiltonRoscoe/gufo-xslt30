@@ -1,0 +1,15 @@
+context TunnelParameterCtx
+
+sets
+  Phase
+  TunnelParameter
+  Sequence
+
+constants
+  pending
+  supplied
+
+axioms
+  @phases partition(Phase,{pending},{supplied})
+
+end

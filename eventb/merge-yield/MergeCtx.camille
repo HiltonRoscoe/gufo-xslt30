@@ -1,0 +1,15 @@
+context MergeCtx
+
+sets
+  Phase
+  Merge
+  Sequence
+
+constants
+  pending
+  merged
+
+axioms
+  @phases partition(Phase,{pending},{merged})
+
+end

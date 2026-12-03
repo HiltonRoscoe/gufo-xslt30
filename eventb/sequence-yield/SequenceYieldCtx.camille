@@ -1,0 +1,15 @@
+context SequenceYieldCtx
+
+sets
+  Phase
+  SequenceConstructor
+  Sequence
+
+constants
+  pending
+  yielded
+
+axioms
+  @phases partition(Phase,{pending},{yielded})
+
+end

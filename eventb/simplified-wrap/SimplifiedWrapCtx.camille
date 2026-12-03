@@ -1,0 +1,15 @@
+context SimplifiedWrapCtx
+
+sets
+  Phase
+  SimplifiedStylesheetModule
+  StandardStylesheetModule
+
+constants
+  pending
+  wrapped
+
+axioms
+  @phases partition(Phase,{pending},{wrapped})
+
+end

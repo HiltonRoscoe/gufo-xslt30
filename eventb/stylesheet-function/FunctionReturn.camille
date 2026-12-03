@@ -1,0 +1,32 @@
+machine FunctionReturn
+
+sees FunctionCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event returnSeq
+  any
+    declaration
+    functionItem
+    result
+  where
+    @g1 phase=pending
+    @g2 declaration∈StylesheetFunction
+    @g3 functionItem∈FunctionItem
+    @g4 result∈Sequence
+  then
+    @a1 phase ≔ returned
+  end
+
+end

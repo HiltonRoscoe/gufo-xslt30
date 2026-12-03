@@ -1,0 +1,15 @@
+context EvaluateCtx
+
+sets
+  Phase
+  EvaluateInstruction
+  Expression
+
+constants
+  pending
+  permitted
+
+axioms
+  @phases partition(Phase,{pending},{permitted})
+
+end

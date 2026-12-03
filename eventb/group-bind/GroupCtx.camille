@@ -1,0 +1,15 @@
+context GroupCtx
+
+sets
+  Phase
+  ForEachGroup
+  Sequence
+
+constants
+  pending
+  grouped
+
+axioms
+  @phases partition(Phase,{pending},{grouped})
+
+end

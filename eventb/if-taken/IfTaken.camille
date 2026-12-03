@@ -1,0 +1,35 @@
+machine IfTaken
+
+sees IfCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event take
+  any
+    instruction
+    test
+    ebv
+    result
+  where
+    @g1 phase=pending
+    @g2 instruction∈IfInstruction
+    @g3 test∈Expression
+    @g4 ebv∈BOOL
+    @g5 result∈Sequence
+    @g6 ebv=TRUE
+  then
+    @a1 phase ≔ taken
+  end
+
+end

@@ -1,0 +1,15 @@
+context CopyOfCtx
+
+sets
+  Phase
+  CopyOf
+  Sequence
+
+constants
+  pending
+  copied
+
+axioms
+  @phases partition(Phase,{pending},{copied})
+
+end

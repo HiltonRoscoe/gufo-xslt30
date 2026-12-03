@@ -1,0 +1,15 @@
+context LocalBindCtx
+
+sets
+  Phase
+  LocalVariable
+  Sequence
+
+constants
+  pending
+  bound
+
+axioms
+  @phases partition(Phase,{pending},{bound})
+
+end

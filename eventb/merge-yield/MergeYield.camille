@@ -1,0 +1,30 @@
+machine MergeYield
+
+sees MergeCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event mergeSeq
+  any
+    instruction
+    result
+  where
+    @g1 phase=pending
+    @g2 instruction∈Merge
+    @g3 result∈Sequence
+  then
+    @a1 phase ≔ merged
+  end
+
+end

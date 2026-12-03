@@ -1,0 +1,31 @@
+machine AssertPass
+
+sees AssertCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event pass
+  any
+    instruction
+    ebv
+  where
+    @g1 phase=pending
+    @g2 instruction∈AssertInstruction
+    @g3 ebv∈BOOL
+    @g4 ebv=TRUE
+  then
+    @a1 phase ≔ passed
+  end
+
+end

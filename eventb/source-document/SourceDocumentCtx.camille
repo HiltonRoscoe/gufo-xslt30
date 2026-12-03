@@ -1,0 +1,15 @@
+context SourceDocumentCtx
+
+sets
+  Phase
+  SourceDocumentInstruction
+  DocumentNode
+
+constants
+  pending
+  focused
+
+axioms
+  @phases partition(Phase,{pending},{focused})
+
+end

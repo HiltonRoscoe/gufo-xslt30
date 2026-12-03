@@ -1,0 +1,14 @@
+context AssertCtx
+
+sets
+  Phase
+  AssertInstruction
+
+constants
+  pending
+  passed
+
+axioms
+  @phases partition(Phase,{pending},{passed})
+
+end

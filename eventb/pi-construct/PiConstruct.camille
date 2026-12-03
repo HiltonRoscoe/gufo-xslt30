@@ -1,0 +1,30 @@
+machine PiConstruct
+
+sees PiCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event construct
+  any
+    instruction
+    node
+  where
+    @g1 phase=pending
+    @g2 instruction∈ProcessingInstruction
+    @g3 node∈ProcessingInstructionNode
+  then
+    @a1 phase ≔ constructed
+  end
+
+end

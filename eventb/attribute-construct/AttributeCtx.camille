@@ -1,0 +1,15 @@
+context AttributeCtx
+
+sets
+  Phase
+  AttributeInstruction
+  AttributeNode
+
+constants
+  pending
+  constructed
+
+axioms
+  @phases partition(Phase,{pending},{constructed})
+
+end

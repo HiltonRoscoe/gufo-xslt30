@@ -1,0 +1,40 @@
+machine FunctionReturn_flag
+
+refines FunctionReturn
+
+sees FunctionCtx
+
+variables
+  phase
+  returnedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @returnedFlag_ty returnedFlag∈BOOL
+  @glue_returnedFlag phase=returned⇔returnedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 returnedFlag ≔ FALSE
+  end
+
+  event returnSeq
+  refines returnSeq
+  any
+    declaration
+    functionItem
+    result
+  where
+    @g1 phase=pending
+    @g2 declaration∈StylesheetFunction
+    @g3 functionItem∈FunctionItem
+    @g4 result∈Sequence
+  then
+    @a1 phase ≔ returned
+    @a2 returnedFlag ≔ TRUE
+  end
+
+end

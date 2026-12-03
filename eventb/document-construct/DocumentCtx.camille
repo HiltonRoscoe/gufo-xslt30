@@ -1,0 +1,15 @@
+context DocumentCtx
+
+sets
+  Phase
+  DocumentInstruction
+  DocumentNode
+
+constants
+  pending
+  constructed
+
+axioms
+  @phases partition(Phase,{pending},{constructed})
+
+end

@@ -1,0 +1,30 @@
+machine MessageSend
+
+sees MessageCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event send
+  any
+    instruction
+    content
+  where
+    @g1 phase=pending
+    @g2 instruction∈MessageInstruction
+    @g3 content∈Sequence
+  then
+    @a1 phase ≔ sent
+  end
+
+end

@@ -1,0 +1,38 @@
+machine IncludeModule_flag
+
+refines IncludeModule
+
+sees IncludeCtx
+
+variables
+  phase
+  incorporatedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @incorporatedFlag_ty incorporatedFlag∈BOOL
+  @glue_incorporatedFlag phase=incorporated⇔incorporatedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 incorporatedFlag ≔ FALSE
+  end
+
+  event incorporate
+  refines incorporate
+  any
+    declaration
+    module
+  where
+    @g1 phase=pending
+    @g2 declaration∈Include
+    @g3 module∈StylesheetModule
+  then
+    @a1 phase ≔ incorporated
+    @a2 incorporatedFlag ≔ TRUE
+  end
+
+end

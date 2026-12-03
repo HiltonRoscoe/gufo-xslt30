@@ -1,0 +1,14 @@
+context BreakCtx
+
+sets
+  Phase
+  BreakInstruction
+
+constants
+  iterating
+  broken
+
+axioms
+  @phases partition(Phase,{iterating},{broken})
+
+end

@@ -1,0 +1,30 @@
+machine IterateStep
+
+sees IterateCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event step
+  any
+    instruction
+    item
+  where
+    @g1 phase=pending
+    @g2 instruction∈Iterate
+    @g3 item∈Item
+  then
+    @a1 phase ≔ stepped
+  end
+
+end

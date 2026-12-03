@@ -1,0 +1,15 @@
+context UsePackageCtx
+
+sets
+  Phase
+  UsePackage
+  Package
+
+constants
+  pending
+  linked
+
+axioms
+  @phases partition(Phase,{pending},{linked})
+
+end

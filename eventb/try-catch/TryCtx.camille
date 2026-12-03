@@ -1,0 +1,17 @@
+context TryCtx
+
+sets
+  Phase
+  TryInstruction
+  Sequence
+  DynamicError
+
+constants
+  pending
+  completed
+  caught
+
+axioms
+  @phases partition(Phase,{pending},{completed},{caught})
+
+end

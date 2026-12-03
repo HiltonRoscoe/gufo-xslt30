@@ -1,0 +1,32 @@
+machine CallTemplateInvoke
+
+sees CallTemplateCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event invoke
+  any
+    instruction
+    template
+    result
+  where
+    @g1 phase=pending
+    @g2 instruction∈CallTemplate
+    @g3 template∈NamedTemplate
+    @g4 result∈Sequence
+  then
+    @a1 phase ≔ invoked
+  end
+
+end

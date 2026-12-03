@@ -1,0 +1,38 @@
+machine ResultDocumentYield_flag
+
+refines ResultDocumentYield
+
+sees ResultDocumentCtx
+
+variables
+  phase
+  deliveredFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @deliveredFlag_ty deliveredFlag∈BOOL
+  @glue_deliveredFlag phase=delivered⇔deliveredFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 deliveredFlag ≔ FALSE
+  end
+
+  event deliver
+  refines deliver
+  any
+    instruction
+    result
+  where
+    @g1 phase=pending
+    @g2 instruction∈ResultDocument
+    @g3 result∈Sequence
+  then
+    @a1 phase ≔ delivered
+    @a2 deliveredFlag ≔ TRUE
+  end
+
+end

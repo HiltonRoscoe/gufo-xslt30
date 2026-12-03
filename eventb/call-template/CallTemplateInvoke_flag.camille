@@ -1,0 +1,40 @@
+machine CallTemplateInvoke_flag
+
+refines CallTemplateInvoke
+
+sees CallTemplateCtx
+
+variables
+  phase
+  invokedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @invokedFlag_ty invokedFlag∈BOOL
+  @glue_invokedFlag phase=invoked⇔invokedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 invokedFlag ≔ FALSE
+  end
+
+  event invoke
+  refines invoke
+  any
+    instruction
+    template
+    result
+  where
+    @g1 phase=pending
+    @g2 instruction∈CallTemplate
+    @g3 template∈NamedTemplate
+    @g4 result∈Sequence
+  then
+    @a1 phase ≔ invoked
+    @a2 invokedFlag ≔ TRUE
+  end
+
+end

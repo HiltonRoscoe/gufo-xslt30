@@ -1,0 +1,38 @@
+machine SimplifiedWrap_flag
+
+refines SimplifiedWrap
+
+sees SimplifiedWrapCtx
+
+variables
+  phase
+  wrappedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @wrappedFlag_ty wrappedFlag∈BOOL
+  @glue_wrappedFlag phase=wrapped⇔wrappedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 wrappedFlag ≔ FALSE
+  end
+
+  event wrap
+  refines wrap
+  any
+    simplified
+    standard
+  where
+    @g1 phase=pending
+    @g2 simplified∈SimplifiedStylesheetModule
+    @g3 standard∈StandardStylesheetModule
+  then
+    @a1 phase ≔ wrapped
+    @a2 wrappedFlag ≔ TRUE
+  end
+
+end

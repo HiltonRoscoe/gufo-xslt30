@@ -1,0 +1,15 @@
+context ForEachCtx
+
+sets
+  Phase
+  ForEach
+  Item
+
+constants
+  pending
+  focused
+
+axioms
+  @phases partition(Phase,{pending},{focused})
+
+end

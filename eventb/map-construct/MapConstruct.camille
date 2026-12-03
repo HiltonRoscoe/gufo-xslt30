@@ -1,0 +1,30 @@
+machine MapConstruct
+
+sees MapCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event construct
+  any
+    instruction
+    map
+  where
+    @g1 phase=pending
+    @g2 instruction∈MapInstruction
+    @g3 map∈MapItem
+  then
+    @a1 phase ≔ constructed
+  end
+
+end

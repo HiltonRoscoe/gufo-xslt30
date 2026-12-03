@@ -1,0 +1,38 @@
+machine MessageSend_flag
+
+refines MessageSend
+
+sees MessageCtx
+
+variables
+  phase
+  sentFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @sentFlag_ty sentFlag∈BOOL
+  @glue_sentFlag phase=sent⇔sentFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 sentFlag ≔ FALSE
+  end
+
+  event send
+  refines send
+  any
+    instruction
+    content
+  where
+    @g1 phase=pending
+    @g2 instruction∈MessageInstruction
+    @g3 content∈Sequence
+  then
+    @a1 phase ≔ sent
+    @a2 sentFlag ≔ TRUE
+  end
+
+end

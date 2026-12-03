@@ -1,0 +1,15 @@
+context ApplyImportsCtx
+
+sets
+  Phase
+  ApplyImports
+  TemplateRule
+
+constants
+  inRule
+  selected
+
+axioms
+  @phases partition(Phase,{inRule},{selected})
+
+end

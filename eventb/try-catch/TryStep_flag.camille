@@ -1,0 +1,54 @@
+machine TryStep_flag
+
+refines TryStep
+
+sees TryCtx
+
+variables
+  phase
+  caughtFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @caughtFlag_ty caughtFlag∈BOOL
+  @glue_caughtFlag phase=caught⇔caughtFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 caughtFlag ≔ FALSE
+  end
+
+  event try_ok
+  refines finish
+  any
+    instruction
+    result
+  where
+    @g1 phase=pending
+    @g2 instruction∈TryInstruction
+    @g3 result∈Sequence
+  then
+    @a1 phase ≔ completed
+    @a2 caughtFlag ≔ FALSE
+  end
+
+  event try_catch
+  refines finish
+  any
+    instruction
+    result
+    error
+  where
+    @g1 phase=pending
+    @g2 instruction∈TryInstruction
+    @g3 result∈Sequence
+    @g4 error∈DynamicError
+  then
+    @a1 phase ≔ caught
+    @a2 caughtFlag ≔ TRUE
+  end
+
+end

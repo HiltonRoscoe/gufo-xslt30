@@ -1,0 +1,33 @@
+machine ChooseWhen
+
+sees ChooseCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event takeWhen
+  any
+    instruction
+    ebv
+    result
+  where
+    @g1 phase=pending
+    @g2 instruction∈Choose
+    @g3 ebv∈BOOL
+    @g4 result∈Sequence
+    @g5 ebv=TRUE
+  then
+    @a1 phase ≔ whenTaken
+  end
+
+end

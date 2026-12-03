@@ -1,0 +1,30 @@
+machine IncludeModule
+
+sees IncludeCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event incorporate
+  any
+    declaration
+    module
+  where
+    @g1 phase=pending
+    @g2 declaration∈Include
+    @g3 module∈StylesheetModule
+  then
+    @a1 phase ≔ incorporated
+  end
+
+end

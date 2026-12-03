@@ -1,0 +1,38 @@
+machine PatternMatch_flag
+
+refines PatternMatch
+
+sees PatternCtx
+
+variables
+  phase
+  matchedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @matchedFlag_ty matchedFlag∈BOOL
+  @glue_matchedFlag phase=matched⇔matchedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 matchedFlag ≔ FALSE
+  end
+
+  event matchItem
+  refines matchItem
+  any
+    pattern
+    item
+  where
+    @g1 phase=pending
+    @g2 pattern∈Pattern
+    @g3 item∈Item
+  then
+    @a1 phase ≔ matched
+    @a2 matchedFlag ≔ TRUE
+  end
+
+end

@@ -1,0 +1,28 @@
+machine BreakFinish
+
+sees BreakCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ iterating
+  end
+
+  event finish
+  any
+    instruction
+  where
+    @g1 phase=iterating
+    @g2 instruction∈BreakInstruction
+  then
+    @a1 phase ≔ broken
+  end
+
+end

@@ -1,0 +1,15 @@
+context NextMatchCtx
+
+sets
+  Phase
+  NextMatch
+  TemplateRule
+
+constants
+  inRule
+  selected
+
+axioms
+  @phases partition(Phase,{inRule},{selected})
+
+end

@@ -1,0 +1,30 @@
+machine CommentConstruct
+
+sees CommentCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event construct
+  any
+    instruction
+    node
+  where
+    @g1 phase=pending
+    @g2 instruction∈CommentInstruction
+    @g3 node∈CommentNode
+  then
+    @a1 phase ≔ constructed
+  end
+
+end

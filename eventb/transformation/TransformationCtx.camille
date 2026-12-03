@@ -1,0 +1,17 @@
+context TransformationCtx
+
+sets
+  Phase
+  Stylesheet
+  Processor
+  Sequence
+  Item
+
+constants
+  analyzed
+  transformed
+
+axioms
+  @phases partition(Phase,{analyzed},{transformed})
+
+end

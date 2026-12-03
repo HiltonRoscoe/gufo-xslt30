@@ -1,0 +1,38 @@
+machine SequenceInstYield_flag
+
+refines SequenceInstYield
+
+sees SequenceInstCtx
+
+variables
+  phase
+  yieldedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @yieldedFlag_ty yieldedFlag∈BOOL
+  @glue_yieldedFlag phase=yielded⇔yieldedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 yieldedFlag ≔ FALSE
+  end
+
+  event yieldSeq
+  refines yieldSeq
+  any
+    instruction
+    result
+  where
+    @g1 phase=pending
+    @g2 instruction∈SequenceInstruction
+    @g3 result∈Sequence
+  then
+    @a1 phase ≔ yielded
+    @a2 yieldedFlag ≔ TRUE
+  end
+
+end

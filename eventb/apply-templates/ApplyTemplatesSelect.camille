@@ -1,0 +1,34 @@
+machine ApplyTemplatesSelect
+
+sees ApplyTemplatesCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event selectRule
+  any
+    instruction
+    item
+    rule
+    mode
+  where
+    @g1 phase=pending
+    @g2 instruction∈ApplyTemplates
+    @g3 item∈Item
+    @g4 rule∈TemplateRule
+    @g5 mode∈Mode
+  then
+    @a1 phase ≔ ruleSelected
+  end
+
+end

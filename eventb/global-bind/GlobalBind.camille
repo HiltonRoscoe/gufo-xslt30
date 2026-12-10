@@ -1,0 +1,30 @@
+machine GlobalBind
+
+sees GlobalBindCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event bind
+  any
+    variable
+    value
+  where
+    @g1 phase=pending
+    @g2 variable∈GlobalVariable
+    @g3 value∈Sequence
+  then
+    @a1 phase ≔ bound
+  end
+
+end

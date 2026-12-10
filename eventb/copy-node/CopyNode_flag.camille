@@ -1,0 +1,40 @@
+machine CopyNode_flag
+
+refines CopyNode
+
+sees CopyCtx
+
+variables
+  phase
+  copiedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @copiedFlag_ty copiedFlag∈BOOL
+  @glue_copiedFlag phase=copied⇔copiedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 copiedFlag ≔ FALSE
+  end
+
+  event copyNode
+  refines copyNode
+  any
+    instruction
+    source
+    copy
+  where
+    @g1 phase=pending
+    @g2 instruction∈Copy
+    @g3 source∈Node
+    @g4 copy∈Node
+  then
+    @a1 phase ≔ copied
+    @a2 copiedFlag ≔ TRUE
+  end
+
+end

@@ -1,0 +1,30 @@
+machine PatternMatch
+
+sees PatternCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event matchItem
+  any
+    pattern
+    item
+  where
+    @g1 phase=pending
+    @g2 pattern∈Pattern
+    @g3 item∈Item
+  then
+    @a1 phase ≔ matched
+  end
+
+end

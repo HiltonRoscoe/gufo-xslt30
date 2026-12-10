@@ -1,0 +1,38 @@
+machine UsePackageLink_flag
+
+refines UsePackageLink
+
+sees UsePackageCtx
+
+variables
+  phase
+  linkedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @linkedFlag_ty linkedFlag∈BOOL
+  @glue_linkedFlag phase=linked⇔linkedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 linkedFlag ≔ FALSE
+  end
+
+  event link
+  refines link
+  any
+    declaration
+    used
+  where
+    @g1 phase=pending
+    @g2 declaration∈UsePackage
+    @g3 used∈Package
+  then
+    @a1 phase ≔ linked
+    @a2 linkedFlag ≔ TRUE
+  end
+
+end

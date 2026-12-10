@@ -1,0 +1,38 @@
+machine NamespaceConstruct_flag
+
+refines NamespaceConstruct
+
+sees NamespaceCtx
+
+variables
+  phase
+  constructedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @constructedFlag_ty constructedFlag∈BOOL
+  @glue_constructedFlag phase=constructed⇔constructedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 constructedFlag ≔ FALSE
+  end
+
+  event construct
+  refines construct
+  any
+    instruction
+    node
+  where
+    @g1 phase=pending
+    @g2 instruction∈NamespaceInstruction
+    @g3 node∈NamespaceNode
+  then
+    @a1 phase ≔ constructed
+    @a2 constructedFlag ≔ TRUE
+  end
+
+end

@@ -1,0 +1,39 @@
+machine AssertPass_flag
+
+refines AssertPass
+
+sees AssertCtx
+
+variables
+  phase
+  passedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @passedFlag_ty passedFlag∈BOOL
+  @glue_passedFlag phase=passed⇔passedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 passedFlag ≔ FALSE
+  end
+
+  event pass
+  refines pass
+  any
+    instruction
+    ebv
+  where
+    @g1 phase=pending
+    @g2 instruction∈AssertInstruction
+    @g3 ebv∈BOOL
+    @g4 ebv=TRUE
+  then
+    @a1 phase ≔ passed
+    @a2 passedFlag ≔ TRUE
+  end
+
+end

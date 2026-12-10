@@ -1,0 +1,41 @@
+machine EvaluatePermit_flag
+
+refines EvaluatePermit
+
+sees EvaluateCtx
+
+variables
+  phase
+  permittedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @permittedFlag_ty permittedFlag∈BOOL
+  @glue_permittedFlag phase=permitted⇔permittedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 permittedFlag ≔ FALSE
+  end
+
+  event permit
+  refines permit
+  any
+    instruction
+    expr
+    feature
+  where
+    @g1 phase=pending
+    @g2 instruction∈EvaluateInstruction
+    @g3 expr∈Expression
+    @g4 feature∈BOOL
+    @g5 feature=TRUE
+  then
+    @a1 phase ≔ permitted
+    @a2 permittedFlag ≔ TRUE
+  end
+
+end

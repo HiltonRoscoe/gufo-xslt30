@@ -1,0 +1,30 @@
+machine TemplateParameterBind
+
+sees TemplateParameterCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event bind
+  any
+    param
+    value
+  where
+    @g1 phase=pending
+    @g2 param∈Parameter
+    @g3 value∈Sequence
+  then
+    @a1 phase ≔ supplied
+  end
+
+end

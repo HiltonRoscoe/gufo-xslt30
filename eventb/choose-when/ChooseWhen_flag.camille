@@ -1,0 +1,41 @@
+machine ChooseWhen_flag
+
+refines ChooseWhen
+
+sees ChooseCtx
+
+variables
+  phase
+  whenTakenFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @whenTakenFlag_ty whenTakenFlag∈BOOL
+  @glue_whenTakenFlag phase=whenTaken⇔whenTakenFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 whenTakenFlag ≔ FALSE
+  end
+
+  event takeWhen
+  refines takeWhen
+  any
+    instruction
+    ebv
+    result
+  where
+    @g1 phase=pending
+    @g2 instruction∈Choose
+    @g3 ebv∈BOOL
+    @g4 result∈Sequence
+    @g5 ebv=TRUE
+  then
+    @a1 phase ≔ whenTaken
+    @a2 whenTakenFlag ≔ TRUE
+  end
+
+end

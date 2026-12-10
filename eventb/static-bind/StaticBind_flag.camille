@@ -1,0 +1,38 @@
+machine StaticBind_flag
+
+refines StaticBind
+
+sees StaticBindCtx
+
+variables
+  phase
+  boundFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @boundFlag_ty boundFlag∈BOOL
+  @glue_boundFlag phase=bound⇔boundFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 boundFlag ≔ FALSE
+  end
+
+  event bind
+  refines bind
+  any
+    variable
+    value
+  where
+    @g1 phase=pending
+    @g2 variable∈StaticVariable
+    @g3 value∈Sequence
+  then
+    @a1 phase ≔ bound
+    @a2 boundFlag ≔ TRUE
+  end
+
+end

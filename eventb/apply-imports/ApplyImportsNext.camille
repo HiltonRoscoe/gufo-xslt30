@@ -1,0 +1,32 @@
+machine ApplyImportsNext
+
+sees ApplyImportsCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ inRule
+  end
+
+  event override
+  any
+    instruction
+    current
+    nextRule
+  where
+    @g1 phase=inRule
+    @g2 instruction∈ApplyImports
+    @g3 current∈TemplateRule
+    @g4 nextRule∈TemplateRule
+  then
+    @a1 phase ≔ selected
+  end
+
+end

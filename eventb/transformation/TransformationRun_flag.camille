@@ -1,0 +1,42 @@
+machine TransformationRun_flag
+
+refines TransformationRun
+
+sees TransformationCtx
+
+variables
+  phase
+  transformedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @transformedFlag_ty transformedFlag∈BOOL
+  @glue_transformedFlag phase=transformed⇔transformedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ analyzed
+    @a2 transformedFlag ≔ FALSE
+  end
+
+  event transform
+  refines transform
+  any
+    stylesheet
+    processor
+    sequence
+    contextItem
+  where
+    @g1 phase=analyzed
+    @g2 stylesheet∈Stylesheet
+    @g3 processor∈Processor
+    @g4 sequence∈Sequence
+    @g5 contextItem∈Item
+  then
+    @a1 phase ≔ transformed
+    @a2 transformedFlag ≔ TRUE
+  end
+
+end

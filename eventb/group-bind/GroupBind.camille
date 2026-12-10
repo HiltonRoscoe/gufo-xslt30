@@ -1,0 +1,30 @@
+machine GroupBind
+
+sees GroupCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event bindGroup
+  any
+    instruction
+    group
+  where
+    @g1 phase=pending
+    @g2 instruction∈ForEachGroup
+    @g3 group∈Sequence
+  then
+    @a1 phase ≔ grouped
+  end
+
+end

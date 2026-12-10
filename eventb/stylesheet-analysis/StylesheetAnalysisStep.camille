@@ -1,0 +1,32 @@
+machine StylesheetAnalysisStep
+
+sees StylesheetAnalysisCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ idle
+  end
+
+  event analyze
+  any
+    stylesheet
+    processor
+    staticCtx
+  where
+    @g1 phase=idle
+    @g2 stylesheet∈Stylesheet
+    @g3 processor∈Processor
+    @g4 staticCtx∈XsltStaticContext
+  then
+    @a1 phase:∈{analyzed,staticFailed}
+  end
+
+end

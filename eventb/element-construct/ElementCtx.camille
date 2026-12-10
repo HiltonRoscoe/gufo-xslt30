@@ -1,0 +1,15 @@
+context ElementCtx
+
+sets
+  Phase
+  ElementInstruction
+  ElementNode
+
+constants
+  pending
+  constructed
+
+axioms
+  @phases partition(Phase,{pending},{constructed})
+
+end

@@ -1,0 +1,38 @@
+machine GroupBind_flag
+
+refines GroupBind
+
+sees GroupCtx
+
+variables
+  phase
+  groupedFlag
+
+invariants
+  @phase_ty phase∈Phase
+  @groupedFlag_ty groupedFlag∈BOOL
+  @glue_groupedFlag phase=grouped⇔groupedFlag=TRUE
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+    @a2 groupedFlag ≔ FALSE
+  end
+
+  event bindGroup
+  refines bindGroup
+  any
+    instruction
+    group
+  where
+    @g1 phase=pending
+    @g2 instruction∈ForEachGroup
+    @g3 group∈Sequence
+  then
+    @a1 phase ≔ grouped
+    @a2 groupedFlag ≔ TRUE
+  end
+
+end

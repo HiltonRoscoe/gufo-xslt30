@@ -1,0 +1,15 @@
+context PatternCtx
+
+sets
+  Phase
+  Pattern
+  Item
+
+constants
+  pending
+  matched
+
+axioms
+  @phases partition(Phase,{pending},{matched})
+
+end

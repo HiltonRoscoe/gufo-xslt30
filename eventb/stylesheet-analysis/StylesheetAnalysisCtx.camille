@@ -1,0 +1,17 @@
+context StylesheetAnalysisCtx
+
+sets
+  Phase
+  Stylesheet
+  Processor
+  XsltStaticContext
+
+constants
+  idle
+  analyzed
+  staticFailed
+
+axioms
+  @phases partition(Phase,{idle},{analyzed},{staticFailed})
+
+end

@@ -1,0 +1,16 @@
+context CallTemplateCtx
+
+sets
+  Phase
+  CallTemplate
+  NamedTemplate
+  Sequence
+
+constants
+  pending
+  invoked
+
+axioms
+  @phases partition(Phase,{pending},{invoked})
+
+end

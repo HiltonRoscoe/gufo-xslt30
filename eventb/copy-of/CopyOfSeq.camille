@@ -1,0 +1,30 @@
+machine CopyOfSeq
+
+sees CopyOfCtx
+
+variables
+  phase
+
+invariants
+  @phase_ty phase∈Phase
+
+events
+
+  event INITIALISATION
+  then
+    @a1 phase ≔ pending
+  end
+
+  event copySeq
+  any
+    instruction
+    result
+  where
+    @g1 phase=pending
+    @g2 instruction∈CopyOf
+    @g3 result∈Sequence
+  then
+    @a1 phase ≔ copied
+  end
+
+end

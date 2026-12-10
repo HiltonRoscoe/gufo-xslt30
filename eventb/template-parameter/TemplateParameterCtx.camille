@@ -1,0 +1,15 @@
+context TemplateParameterCtx
+
+sets
+  Phase
+  Parameter
+  Sequence
+
+constants
+  pending
+  supplied
+
+axioms
+  @phases partition(Phase,{pending},{supplied})
+
+end

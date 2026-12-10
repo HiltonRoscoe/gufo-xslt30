@@ -1,0 +1,15 @@
+context NamespaceCtx
+
+sets
+  Phase
+  NamespaceInstruction
+  NamespaceNode
+
+constants
+  pending
+  constructed
+
+axioms
+  @phases partition(Phase,{pending},{constructed})
+
+end

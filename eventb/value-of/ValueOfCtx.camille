@@ -1,0 +1,15 @@
+context ValueOfCtx
+
+sets
+  Phase
+  ValueOf
+  TextNode
+
+constants
+  pending
+  constructed
+
+axioms
+  @phases partition(Phase,{pending},{constructed})
+
+end

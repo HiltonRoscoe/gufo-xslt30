@@ -1,0 +1,15 @@
+context MessageCtx
+
+sets
+  Phase
+  MessageInstruction
+  Sequence
+
+constants
+  pending
+  sent
+
+axioms
+  @phases partition(Phase,{pending},{sent})
+
+end
